@@ -406,6 +406,35 @@ hr {border:0;border-top:1px solid var(--line);margin:20px 0}
   .entry-meta {display:none}
   .welcome-card {padding:17px}
 }
+
+/* HTML FILE PREVIEW */
+.html-preview-layout{display:grid;grid-template-columns:minmax(260px,.82fr) minmax(320px,1.18fr);gap:18px;align-items:start}
+.html-upload-card,.html-output-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.html-upload-zone{border:1.5px dashed var(--blue-dark);background:var(--blue-pale);border-radius:15px;padding:25px 16px;text-align:center;margin:14px 0}
+.html-upload-zone strong{display:block;font-size:15px;margin-bottom:7px}.html-upload-zone p{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 13px}
+.html-file-name{font-size:12px;color:var(--blue-dark);overflow-wrap:anywhere;margin-top:10px}
+.html-preview-frame{width:100%;height:650px;border:1px solid var(--line);border-radius:12px;background:white;display:block}
+.html-preview-empty{height:300px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13px;line-height:1.8;background:var(--blue-pale);border-radius:12px;padding:20px}
+.html-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.html-card-head h3{margin:0;font-size:15px}
+.html-help{font-size:11px;line-height:1.8;color:var(--muted);margin-top:12px}
+@media(max-width:850px){.html-preview-layout{grid-template-columns:1fr}.html-preview-frame{height:560px}}
+
+
+/* HOME HTML QUICK EDITOR */
+.home-html-lab{margin:24px 0 30px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.home-html-lab-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.home-html-lab-head h3{margin:0 0 5px;font-size:16px;color:var(--ink)}
+.home-html-lab-head p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.home-html-editor{display:block;width:100%;height:155px;min-height:110px;resize:vertical;background:#17283d;color:#dceeff;border:1px solid #304963;border-radius:12px;padding:14px;font-family:Consolas,Monaco,monospace;font-size:12px;line-height:1.65;tab-size:2;white-space:pre;overflow:auto}
+.home-html-editor::placeholder{color:#91a9bd}
+.home-html-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 15px}
+.home-html-actions small{color:var(--muted);font-size:11px}
+.home-html-preview-wrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.home-html-preview-bar{height:38px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;background:var(--blue-pale);border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.6px}
+.home-html-preview-frame{display:block;width:100%;height:520px;border:0;background:#fff}
+.home-html-preview-empty{height:180px;display:grid;place-items:center;text-align:center;color:#91a9bd;font-size:13px;line-height:1.8;padding:20px}
+@media(max-width:650px){.home-html-lab{padding:13px}.home-html-preview-frame{height:420px}.home-html-lab-head{display:block}.home-html-lab-head .eyebrow{margin-bottom:5px}}
+
 </style>
 </head>
 
@@ -464,8 +493,9 @@ hr {border:0;border-top:1px solid var(--line);margin:20px 0}
         <button class="nav-btn" data-page="novel" onclick="showPage('novel')">♡ NOVEL <small>03</small></button>
         <button class="nav-btn" data-page="library" onclick="showPage('library')">▤ LIBRARY <small>04</small></button>
         <button class="nav-btn" data-page="gallery" onclick="showPage('gallery')">▧ GALLERY <small>05</small></button>
-        <button class="nav-btn" data-page="share" onclick="showPage('share')">↗ SHARE <small>06</small></button>
-        <button class="nav-btn" data-page="settings" onclick="showPage('settings')">⚙ SETTINGS <small>07</small></button>
+        <button class="nav-btn" data-page="htmlPreview" onclick="showPage('htmlPreview')">▣ HTML PREVIEW <small>06</small></button>
+        <button class="nav-btn" data-page="share" onclick="showPage('share')">↗ SHARE <small>07</small></button>
+        <button class="nav-btn" data-page="settings" onclick="showPage('settings')">⚙ SETTINGS <small>08</small></button>
       </nav>
 
       <div class="sidebar-bottom">MADE FOR YOUR STORIES ♡</div>
@@ -658,6 +688,7 @@ async function renderPage() {
   if(currentPage === 'novel') return renderProjects('novel');
   if(currentPage === 'library') return renderLibrary();
   if(currentPage === 'gallery') return renderGallery();
+  if(currentPage === 'htmlPreview') return renderHTMLPreview();
   if(currentPage === 'share') return renderShares();
   if(currentPage === 'settings') return renderSettings();
   if(currentPage === 'projectDetail') return renderProjectDetail();
@@ -678,6 +709,38 @@ async function renderHome() {
       <div><h3>오늘도 기록을 남겨 볼까요?</h3><p>소중한 이야기들을 이곳에 보관해 보세요.</p></div>
       <div class="welcome-icon">☁️</div>
     </div>
+
+    <section class="home-html-lab">
+      <div class="home-html-lab-head">
+        <div><div class="eyebrow">HTML PLAYGROUND</div><h3>HTML 코드 입력</h3><p>아래 칸에 코드를 입력하고 적용하면, 바로 밑에서 실제 페이지 모습을 확인할 수 있어요.</p></div>
+      </div>
+      <textarea id="homeHtmlCode" class="home-html-editor" spellcheck="false" placeholder="<!DOCTYPE html>
+<html>
+<head>
+  <style>body { font-family: sans-serif; padding: 24px; }</style>
+</head>
+<body>
+  <h1>안녕하세요!</h1>
+  <p>여기에 HTML 코드를 입력해 보세요.</p>
+</body>
+</html>"></textarea>
+      <div class="home-html-actions">
+        <small>코드를 직접 입력하거나 HTML 파일을 불러올 수 있어요. 미리보기는 별도 영역에서 실행돼요.</small>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end">
+          <input id="homeHtmlFileInput" type="file" accept=".html,.htm,text/html" style="display:none" onchange="loadHomeHTMLFile(this.files[0])">
+          <button class="small" onclick="document.getElementById('homeHtmlFileInput').click()">HTML 파일 불러오기</button>
+          <button class="small" onclick="clearHomeHTML()">지우기</button>
+          <button class="primary" onclick="applyHomeHTML()">미리보기 적용 ↗</button>
+        </div>
+      </div>
+      <div id="homeHtmlLoadedName" class="html-file-name" style="margin:-5px 0 12px">선택된 HTML 파일이 없습니다.</div>
+      <div class="home-html-preview-wrap">
+        <div class="home-html-preview-bar"><span>LIVE PREVIEW</span><span>HTML OUTPUT</span></div>
+        <div id="homeHtmlEmpty" class="home-html-preview-empty">아직 표시할 내용이 없어요.<br>위 입력창에 HTML을 작성하고 ‘미리보기 적용’을 눌러 주세요.</div>
+        <iframe id="homeHtmlFrame" class="home-html-preview-frame" title="홈 HTML 미리보기" sandbox="allow-scripts allow-forms allow-modals" style="display:none"></iframe>
+      </div>
+    </section>
+
     <div class="section-title"><h3>RECENT RECORDS</h3><span>최근 작성한 기록</span></div>
     <div class="entry-list" id="recentList">
       ${recent.length ? recent.map(entryRow).join('') : '<div class="empty"><span class="symbol">✧</span>아직 기록이 없어요.<br>첫 번째 이야기를 작성해 보세요!</div>'}
@@ -694,6 +757,58 @@ function homeGalleryCard(item) {
     <strong>${esc(item.title||'이름 없는 그림')}</strong>
     <span>${esc(item.artist||item.album||'COMMISSIONS')}</span>
   </article>`;
+}
+
+function applyHomeHTML() {
+  const input = $('homeHtmlCode');
+  const frame = $('homeHtmlFrame');
+  const empty = $('homeHtmlEmpty');
+  if(!input || !frame || !empty) return;
+  const code = input.value.trim();
+  if(!code) {
+    alert('먼저 HTML 코드를 입력해 주세요.');
+    input.focus();
+    return;
+  }
+  // Keep the submitted document isolated from the main archive page.
+  frame.srcdoc = code;
+  frame.style.display = 'block';
+  empty.style.display = 'none';
+}
+
+function loadHomeHTMLFile(file) {
+  if(!file) return;
+  const isHTML = /\.html?$/i.test(file.name) || file.type === 'text/html';
+  if(!isHTML) {
+    alert('HTML 파일(.html 또는 .htm)만 불러올 수 있어요.');
+    const picker = $('homeHtmlFileInput');
+    if(picker) picker.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const input = $('homeHtmlCode');
+    if(!input) return;
+    input.value = String(reader.result || '');
+    const name = $('homeHtmlLoadedName');
+    if(name) name.textContent = '불러온 파일: ' + file.name;
+    applyHomeHTML();
+  };
+  reader.onerror = () => alert('HTML 파일을 읽지 못했어요. 다시 선택해 주세요.');
+  reader.readAsText(file);
+}
+
+function clearHomeHTML() {
+  const input = $('homeHtmlCode');
+  const frame = $('homeHtmlFrame');
+  const empty = $('homeHtmlEmpty');
+  const picker = $('homeHtmlFileInput');
+  const name = $('homeHtmlLoadedName');
+  if(input) input.value = '';
+  if(picker) picker.value = '';
+  if(name) name.textContent = '선택된 HTML 파일이 없습니다.';
+  if(frame) { frame.srcdoc = ''; frame.style.display = 'none'; }
+  if(empty) empty.style.display = 'grid';
 }
 
 /* PROJECTS */
@@ -1076,6 +1191,57 @@ function GenCopy(value) {
   if(navigator.clipboard?.writeText) navigator.clipboard.writeText(value).then(()=>alert('링크를 복사했어요.')).catch(()=>prompt('링크를 복사해 주세요.',value));
   else prompt('링크를 복사해 주세요.',value);
 }
+/* HTML FILE PREVIEW */
+function renderHTMLPreview() {
+  $('mainContent').innerHTML = `
+    <div class="page-heading">
+      <div><div class="eyebrow">HTML FILE VIEWER</div><h2>HTML Preview ▣</h2><p>HTML 파일을 업로드하면 원래 웹페이지 디자인을 아래에서 확인할 수 있어요.</p></div>
+    </div>
+    <div class="html-preview-layout">
+      <section class="html-upload-card">
+        <div class="html-card-head"><h3>HTML 파일 업로드</h3><span class="eyebrow">UPLOAD</span></div>
+        <div class="html-upload-zone">
+          <div style="font-size:34px;margin-bottom:8px">📄</div>
+          <strong>HTML 파일을 선택해 주세요</strong>
+          <p>.html 또는 .htm 파일을 업로드하면<br>오른쪽 미리보기 영역에 표시됩니다.</p>
+          <input id="htmlFileInput" type="file" accept=".html,.htm,text/html" style="display:none" onchange="previewHTMLFile(this.files[0])">
+          <button class="primary" onclick="document.getElementById('htmlFileInput').click()">파일 선택하기</button>
+          <div class="html-file-name" id="htmlFileName">선택된 파일이 없습니다.</div>
+        </div>
+        <button onclick="clearHTMLPreview()" class="small">파일 지우기</button>
+        <p class="html-help">※ HTML 안에 CSS와 이미지가 직접 포함된 파일은 원래 모습에 가깝게 표시됩니다. 별도 폴더에 있는 이미지·폰트·CSS·스크립트를 상대경로로 불러오는 파일은 해당 자료도 함께 있어야 정상 표시될 수 있어요. 여러 파일로 구성된 웹페이지라면 관련 파일을 ZIP으로 묶는 방식이 더 정확합니다.</p>
+      </section>
+      <section class="html-output-card">
+        <div class="html-card-head"><h3>웹페이지 미리보기</h3><span class="eyebrow">LIVE VIEW</span></div>
+        <div id="htmlPreviewEmpty" class="html-preview-empty">아직 업로드된 HTML 파일이 없어요.<br>왼쪽에서 파일을 선택해 주세요.</div>
+        <iframe id="htmlPreviewFrame" class="html-preview-frame" title="업로드한 HTML 미리보기" sandbox="allow-scripts allow-forms allow-modals" style="display:none"></iframe>
+      </section>
+    </div>`;
+}
+function previewHTMLFile(file) {
+  if(!file) return;
+  const isHTML = /\.html?$/i.test(file.name) || file.type === 'text/html';
+  if(!isHTML) { alert('HTML 파일(.html 또는 .htm)만 업로드할 수 있어요.'); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const frame = $('htmlPreviewFrame');
+    $('htmlFileName').textContent = file.name;
+    $('htmlPreviewEmpty').style.display = 'none';
+    frame.style.display = 'block';
+    // Sandboxed iframe keeps the uploaded page isolated from the archive app.
+    frame.srcdoc = String(reader.result || '');
+  };
+  reader.onerror = () => alert('파일을 읽지 못했어요. 다시 선택해 주세요.');
+  reader.readAsText(file);
+}
+function clearHTMLPreview() {
+  const frame = $('htmlPreviewFrame');
+  if(frame) { frame.srcdoc = ''; frame.style.display = 'none'; }
+  if($('htmlPreviewEmpty')) $('htmlPreviewEmpty').style.display = 'grid';
+  if($('htmlFileName')) $('htmlFileName').textContent = '선택된 파일이 없습니다.';
+  if($('htmlFileInput')) $('htmlFileInput').value = '';
+}
+
 async function renderShares() {
   const items=(await getAll('shares')).sort((a,b)=>b.created-a.created);
   $('mainContent').innerHTML=`
