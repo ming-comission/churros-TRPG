@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -261,10 +260,11 @@ color:var(--dark);
 font-size:16px;
 border:0;
 background:transparent;
-min-width:150px
+min-width:150px;
+max-width:100%
 }
 
-.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 
 .btn{
 border:1px solid var(--line);
@@ -282,6 +282,15 @@ color:white
 }
 
 .btn.danger{color:#c87989;background:#fff5f6}
+
+.log-select{
+width:auto;
+min-width:145px;
+max-width:220px;
+padding:8px 10px;
+font-size:11px;
+border-radius:10px
+}
 
 .members{
 display:flex;
@@ -648,6 +657,20 @@ background:var(--pale);
 color:var(--ink)
 }
 
+.field textarea{
+width:100%;
+min-height:130px;
+padding:10px;
+border:1px solid var(--line);
+border-radius:10px;
+background:var(--pale);
+color:var(--ink);
+resize:vertical;
+font:inherit;
+font-size:12px;
+line-height:1.7
+}
+
 .personrow,.backrow{
 display:flex;
 align-items:center;
@@ -692,7 +715,6 @@ margin-top:9px;
 line-height:1.6
 }
 
-/* 공유 콘텐츠 화면 */
 .shared-panel{
 background:var(--paper);
 border:1px solid var(--line);
@@ -737,6 +759,16 @@ font-size:12px;
 line-height:1.7
 }
 
+.upload-help{
+padding:11px;
+background:var(--pale);
+border:1px dashed var(--line);
+border-radius:10px;
+color:var(--muted);
+font-size:11px;
+line-height:1.7
+}
+
 @media(max-width:850px){
 .app{padding:12px;gap:12px}
 .sidebar{
@@ -768,6 +800,9 @@ margin-bottom:13px
 .hero{padding:23px}
 .hero h2{font-size:23px}
 .shared-panel{padding:16px}
+.roomtop{align-items:flex-start}
+.tools{width:100%}
+.log-select{max-width:100%;flex:1}
 }
 </style>
 </head>
@@ -850,7 +885,7 @@ margin-bottom:13px
 <div class="heading" id="chatArchive">
 <div>
 <h2>TRPG 로그</h2>
-<p>대화와 세션 로그를 HOME에서 바로 관리해요.</p>
+<p>여러 개의 세션을 각각 만들어 관리할 수 있어요.</p>
 </div>
 </div>
 
@@ -859,6 +894,10 @@ margin-bottom:13px
 <input class="roomtitle" id="roomTitle" value="SESSION 01" aria-label="대화방 이름" onchange="saveRoomTitle()">
 
 <div class="tools">
+<select class="input log-select" id="logSelect" aria-label="TRPG 로그 선택" onchange="switchTRPGLog(this.value)"></select>
+<button class="btn primary" onclick="createTRPGLog()">＋ 새 로그</button>
+<button class="btn" onclick="renameTRPGLog()">로그 이름 변경</button>
+<button class="btn danger" onclick="deleteTRPGLog()">로그 삭제</button>
 <button class="btn" onclick="openPeople()">♙ 인물 관리</button>
 <button class="btn" onclick="editNarrationName()">나레이션 이름 변경</button>
 <button class="btn" onclick="saveSnapshot()">브라우저에 백업</button>
@@ -886,6 +925,7 @@ margin-bottom:13px
 
 <div class="note">
 대화와 인물 정보는 이 브라우저에 자동 저장돼요.
+각 TRPG 로그는 별도로 저장되며, 다른 세션의 대화와 섞이지 않아요.
 브라우저에 백업은 이 기기의 보관함에 저장하고,
 대화 공유는 읽기 전용 링크를 만들어요.
 다른 기기에서도 이어서 사용하려면 JSON 파일로 내보내세요.
@@ -903,15 +943,15 @@ margin-bottom:13px
 
 <section class="page" id="page-records">
 <div class="heading">
-<div><h2>글</h2><p>작성한 글과 이야기, 문장을 날짜와 함께 모아둬요.</p></div>
-<button class="btn primary" onclick="addRecord()">＋ 글 작성</button>
+<div><h2>글</h2><p>사이트에서 직접 작성하거나 파일을 불러와 글을 모아둬요.</p></div>
+<button class="btn primary" onclick="addRecord()">＋ 글 추가</button>
 </div>
 <div class="item-grid" id="recordList"></div>
 </section>
 
 <section class="page" id="page-gallery">
 <div class="heading">
-<div><h2>그림</h2><p>직접 그린 그림과 소중한 이미지를 앨범처럼 보관해요.</p></div>
+<div><h2>그림</h2><p>사진첩이나 파일에서 이미지를 골라 앨범에 보관해요.</p></div>
 <button class="btn primary" onclick="addGalleryItem()">＋ 그림 추가</button>
 </div>
 <div class="item-grid" id="galleryList"></div>
@@ -1020,6 +1060,7 @@ bgmHelp.textContent='GitHub 저장소의 파일명이 01_Moonlit Past.mp3인지 
 
 /* 기본 데이터 */
 const KEY='blueArchiveMessengerStateV3';
+const LOGS_KEY='blueArchiveTRPGLogsV1';
 const BACK='blueArchiveMessengerBackupsV3';
 const PROFILE_KEY='blueArchiveProfileV1';
 const SHARE_BASE_URL='https://ming-comission.github.io/churros-TRPG/';
@@ -1035,6 +1076,8 @@ people:[],
 messages:[]
 };
 
+let logs=[];
+let activeLogId='';
 let shared=false;
 let sharedPayload=null;
 
@@ -1049,14 +1092,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
 "'":'&#39;'
 }[c]));
 
-function save(){
-if(!shared){
-try{
-localStorage.setItem(KEY,JSON.stringify(state));
-}catch(e){
-alert('저장 공간이 부족해요. 사진 용량을 줄여주세요.');
-}
-}
+function cloneData(data){
+return JSON.parse(JSON.stringify(data));
 }
 
 function readList(key){
@@ -1078,8 +1115,204 @@ return false;
 }
 }
 
+/* 여러 TRPG 로그 */
+function normalizeTRPGData(data){
+return {
+title:data?.title||'SESSION 01',
+narrationName:data?.narrationName||'나레이션',
+narrationImage:data?.narrationImage||'',
+people:Array.isArray(data?.people)?data.people:[],
+messages:Array.isArray(data?.messages)?data.messages:[]
+};
+}
+
+function initializeLogs(){
+let stored=readList(LOGS_KEY);
+
+if(stored.length){
+logs=stored.map(item=>({
+id:item.id||uid(),
+title:item.title||item.data?.title||'SESSION',
+data:normalizeTRPGData(item.data||item),
+updated:item.updated||''
+}));
+
+activeLogId=logs[0].id;
+state=cloneData(logs[0].data);
+writeList(LOGS_KEY,logs);
+localStorage.setItem(KEY,JSON.stringify(state));
+return;
+}
+
+/* 기존 단일 대화 데이터를 첫 번째 로그로 이전 */
+let oldData=null;
+
+try{
+oldData=JSON.parse(localStorage.getItem(KEY)||'null');
+}catch(e){
+oldData=null;
+}
+
+state=normalizeTRPGData(oldData||state);
+
+activeLogId=uid();
+logs=[{
+id:activeLogId,
+title:state.title||'SESSION 01',
+data:cloneData(state),
+updated:new Date().toLocaleString('ko-KR')
+}];
+
+writeList(LOGS_KEY,logs);
+localStorage.setItem(KEY,JSON.stringify(state));
+}
+
+function persistActiveLog(){
+if(shared||!activeLogId)return;
+
+const index=logs.findIndex(item=>item.id===activeLogId);
+
+if(index===-1){
+logs.unshift({
+id:activeLogId,
+title:state.title||'SESSION 01',
+data:cloneData(state),
+updated:new Date().toLocaleString('ko-KR')
+});
+}else{
+logs[index].title=state.title||'SESSION 01';
+logs[index].data=cloneData(state);
+logs[index].updated=new Date().toLocaleString('ko-KR');
+}
+
+writeList(LOGS_KEY,logs);
+}
+
+function save(){
+if(shared)return;
+
+try{
+localStorage.setItem(KEY,JSON.stringify(state));
+persistActiveLog();
+}catch(e){
+alert('저장 공간이 부족해요. 사진 용량을 줄여주세요.');
+}
+}
+
+function renderLogSelector(){
+const select=$('logSelect');
+if(!select)return;
+
+select.innerHTML=logs.map(item=>
+`<option value="${esc(item.id)}">${esc(item.title||'이름 없는 로그')}</option>`
+).join('');
+
+select.value=activeLogId;
+}
+
+function createTRPGLog(){
+if(shared)return;
+
+save();
+
+const number=logs.length+1;
+const title=prompt('새 TRPG 로그의 이름을 입력해 주세요.','SESSION '+String(number).padStart(2,'0'));
+
+if(title===null)return;
+
+const cleanTitle=title.trim()||'SESSION '+String(number).padStart(2,'0');
+
+const newState={
+title:cleanTitle,
+narrationName:'나레이션',
+narrationImage:'',
+people:[],
+messages:[]
+};
+
+const newLog={
+id:uid(),
+title:cleanTitle,
+data:cloneData(newState),
+updated:new Date().toLocaleString('ko-KR')
+};
+
+logs.unshift(newLog);
+activeLogId=newLog.id;
+state=newState;
+
+if(!writeList(LOGS_KEY,logs)){
+logs.shift();
+activeLogId=logs[0]?.id||'';
+state=logs[0]?cloneData(logs[0].data):normalizeTRPGData({});
+return;
+}
+
+localStorage.setItem(KEY,JSON.stringify(state));
+render();
+}
+
+function switchTRPGLog(id){
+if(shared||!id||id===activeLogId)return;
+
+save();
+
+const selected=logs.find(item=>item.id===id);
+if(!selected)return;
+
+activeLogId=id;
+state=normalizeTRPGData(selected.data);
+
+localStorage.setItem(KEY,JSON.stringify(state));
+render();
+}
+
+function renameTRPGLog(){
+if(shared)return;
+
+const item=logs.find(x=>x.id===activeLogId);
+if(!item)return;
+
+const title=prompt('로그 이름을 변경해 주세요.',item.title||state.title);
+if(title===null)return;
+
+const clean=title.trim();
+if(!clean)return alert('로그 이름을 입력해 주세요.');
+
+state.title=clean;
+item.title=clean;
+item.data=cloneData(state);
+item.updated=new Date().toLocaleString('ko-KR');
+
+save();
+render();
+}
+
+function deleteTRPGLog(){
+if(shared)return;
+
+if(logs.length<=1){
+alert('마지막 로그는 삭제할 수 없어요. 새 로그를 만든 뒤 삭제해 주세요.');
+return;
+}
+
+const current=logs.find(x=>x.id===activeLogId);
+if(!current)return;
+
+if(!confirm('「'+current.title+'」 로그를 삭제할까요? 삭제한 로그는 복구할 수 없어요.'))return;
+
+logs=logs.filter(x=>x.id!==activeLogId);
+activeLogId=logs[0].id;
+state=normalizeTRPGData(logs[0].data);
+
+writeList(LOGS_KEY,logs);
+localStorage.setItem(KEY,JSON.stringify(state));
+render();
+}
+
 /* 인물 및 대화 */
 function render(){
+renderLogSelector();
 renderPeople();
 renderChat();
 $('roomTitle').value=state.title||'SESSION 01';
@@ -1188,6 +1421,7 @@ function saveRoomTitle(){
 state.title=$('roomTitle').value.trim()||'SESSION 01';
 $('roomTitle').value=state.title;
 save();
+renderLogSelector();
 }
 
 /* 모달 */
@@ -1342,7 +1576,7 @@ backups.unshift({
 id:uid(),
 name:name.trim()||'이름 없는 백업',
 date:new Date().toLocaleString('ko-KR'),
-data:JSON.parse(JSON.stringify(state))
+data:cloneData(state)
 });
 
 putBackups(backups);
@@ -1353,7 +1587,7 @@ function openBackups(){
 const backups=getBackups();
 
 modal(`<div class="modalhead"><h3>브라우저 백업 보관함</h3><button class="close" onclick="closeModal()">×</button></div>
-${backups.map(b=>`<div class="backrow"><div class="grow"><b>${esc(b.name)}</b><div class="muted">${esc(b.date)} · ${b.data.messages.length}개 메시지</div></div><button class="btn" onclick="restoreBackup('${b.id}')">복원</button><button class="btn" onclick="shareBackup('${b.id}')">공유</button><button class="btn danger" onclick="deleteBackup('${b.id}')">삭제</button></div>`).join('')||'<p class="muted">저장된 백업이 아직 없어요.</p>'}
+${backups.map(b=>`<div class="backrow"><div class="grow"><b>${esc(b.name)}</b><div class="muted">${esc(b.date)} · ${(b.data?.messages||[]).length}개 메시지</div></div><button class="btn" onclick="restoreBackup('${b.id}')">복원</button><button class="btn" onclick="shareBackup('${b.id}')">공유</button><button class="btn danger" onclick="deleteBackup('${b.id}')">삭제</button></div>`).join('')||'<p class="muted">저장된 백업이 아직 없어요.</p>'}
 <p class="muted">브라우저 저장공간을 삭제하면 백업도 사라질 수 있어요. 중요한 대화는 JSON으로도 저장해 주세요.</p>`);
 }
 
@@ -1361,7 +1595,7 @@ function restoreBackup(id){
 const b=getBackups().find(x=>x.id===id);
 if(!b)return;
 if(!confirm('현재 대화를 선택한 백업으로 바꿀까요?'))return;
-state=b.data;
+state=normalizeTRPGData(b.data);
 save();
 render();
 closeModal();
@@ -1392,7 +1626,6 @@ const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
 return JSON.parse(new TextDecoder().decode(bytes));
 }
 
-/* 공용 공유 링크 생성 */
 function shareData(kind,data){
 try{
 const payload={version:1,kind,data};
@@ -1400,7 +1633,7 @@ const encoded=encodeShare(payload);
 const link=SHARE_BASE_URL+'#share='+encoded;
 
 if(link.length>100000){
-alert('공유 내용이 너무 커서 링크에 담기 어려워요. 특히 업로드한 원본 그림의 용량이 클 수 있어요. 그림을 이미지 주소로 등록하거나 이미지 용량을 줄여서 다시 공유해 주세요.');
+alert('공유 내용이 너무 커서 링크에 담기 어려워요. 업로드한 그림의 용량이 클 수 있어요. 그림 크기를 줄여서 다시 공유해 주세요.');
 return;
 }
 
@@ -1485,14 +1718,7 @@ if(!Array.isArray(data.people)||!Array.isArray(data.messages)){
 throw new Error('잘못된 백업');
 }
 
-state={
-title:data.title||'SESSION 01',
-narrationName:data.narrationName||'나레이션',
-narrationImage:data.narrationImage||'',
-people:data.people,
-messages:data.messages
-};
-
+state=normalizeTRPGData(data);
 save();
 render();
 alert('대화를 불러왔어요.');
@@ -1615,6 +1841,7 @@ resolve(src);
 img.onerror=()=>resolve(src);
 img.src=src;
 });
+
 }
 
 function cleanImportedText(value){
@@ -1882,47 +2109,220 @@ $('recordList').innerHTML=list.map(x=>`
 <button class="btn" onclick="shareRecord('${x.id}')">공유</button>
 <button class="btn danger" onclick="deleteRecord('${x.id}')">삭제</button>
 </div>
-</article>`).join('')||'<div class="empty-panel">아직 글이 없어요.<br>＋ 글 작성을 눌러 이야기를 남겨 보세요.</div>';
+</article>`).join('')||'<div class="empty-panel">아직 글이 없어요.<br>＋ 글 추가를 눌러 이야기를 남겨 보세요.</div>';
 
 renderDashboard();
 }
 
+/* 글 작성 모달 */
 function addRecord(){
-const title=prompt('글 제목을 입력해 주세요.');
-if(title===null)return;
-if(!title.trim())return alert('제목을 입력해 주세요.');
+openRecordEditor();
+}
 
-const body=prompt('글 내용을 입력해 주세요.','');
-if(body===null)return;
+function openRecordEditor(){
+modal(`
+<div class="modalhead">
+<h3>새 글 작성</h3>
+<button class="close" onclick="closeModal()">×</button>
+</div>
 
-const a=readList(RECORD_KEY);
+<div class="upload-help">
+글을 추가하는 방법을 선택해 주세요.<br>
+사이트에서 직접 작성하거나 파일을 불러올 수 있어요.
+</div>
 
-a.unshift({
+<div class="field">
+<label>글 제목</label>
+<input id="recordTitleInput" placeholder="글 제목을 입력해 주세요.">
+</div>
+
+<div class="field">
+<label>글 내용 직접 작성</label>
+<textarea id="recordBodyInput" placeholder="이곳에 글을 작성해 주세요."></textarea>
+</div>
+
+<div class="item-actions">
+<button class="btn primary" onclick="saveNewRecord()">작성한 글 저장</button>
+</div>
+
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+
+<h3 style="font-size:14px">파일에서 글 불러오기</h3>
+<p class="muted">TXT, Markdown, HTML 파일을 불러올 수 있어요.</p>
+
+<div class="field">
+<label>파일 선택</label>
+<input id="recordFileInput" type="file" accept=".txt,.md,.markdown,.html,.htm,text/plain,text/markdown,text/html">
+</div>
+
+<div class="upload-help">
+파일을 선택하면 파일 안의 글을 불러와 새 기록으로 추가해요.
+HTML 파일은 웹페이지 코드가 아닌 실제 글 내용만 가져옵니다.
+</div>
+
+<div class="item-actions">
+<button class="btn primary" onclick="chooseRecordFile()">파일 불러오기</button>
+</div>
+`);
+}
+
+function saveNewRecord(){
+const title=$('recordTitleInput').value.trim();
+const body=$('recordBodyInput').value;
+
+if(!title){
+alert('글 제목을 입력해 주세요.');
+return;
+}
+
+if(!body.trim()){
+alert('글 내용을 입력해 주세요.');
+return;
+}
+
+const list=readList(RECORD_KEY);
+
+list.unshift({
 id:uid(),
-title:title.trim(),
+title,
 body,
 date:new Date().toLocaleString('ko-KR')
 });
 
-if(writeList(RECORD_KEY,a))renderRecords();
+if(writeList(RECORD_KEY,list)){
+closeModal();
+renderRecords();
+}
+}
+
+function chooseRecordFile(){
+const file=$('recordFileInput').files[0];
+
+if(!file){
+alert('불러올 파일을 먼저 선택해 주세요.');
+return;
+}
+
+importRecordFile(file);
+}
+
+function importRecordFile(file){
+if(!file)return;
+
+const allowed=/\.(txt|md|markdown|html|htm)$/i.test(file.name);
+
+if(!allowed){
+alert('TXT, MD, HTML 파일만 불러올 수 있어요.');
+return;
+}
+
+if(file.size>5*1024*1024){
+alert('파일 크기는 5MB 이하로 선택해 주세요.');
+return;
+}
+
+const reader=new FileReader();
+
+reader.onload=()=>{
+try{
+let content=String(reader.result||'');
+
+if(/\.html?$/i.test(file.name)||file.type==='text/html'){
+const parser=new DOMParser();
+const doc=parser.parseFromString(content,'text/html');
+
+doc.querySelectorAll('script,style,noscript,iframe,object,svg').forEach(el=>el.remove());
+
+const main=doc.querySelector('main,article,.content,.post,.entry-content')||doc.body;
+content=main?(main.innerText||main.textContent||''):'';
+}
+
+content=cleanImportedText(content);
+
+if(!content){
+alert('파일에서 글 내용을 찾지 못했어요.');
+return;
+}
+
+const title=file.name.replace(/\.(txt|md|markdown|html|htm)$/i,'').trim()||'불러온 글';
+
+const list=readList(RECORD_KEY);
+
+list.unshift({
+id:uid(),
+title,
+body:content,
+date:new Date().toLocaleString('ko-KR')
+});
+
+if(writeList(RECORD_KEY,list)){
+closeModal();
+renderRecords();
+alert('파일의 글을 기록에 추가했어요!');
+}
+}catch(e){
+console.error(e);
+alert('파일을 읽는 중 문제가 발생했어요.');
+}
+};
+
+reader.onerror=()=>alert('파일을 읽을 수 없어요.');
+reader.readAsText(file,'UTF-8');
 }
 
 function editRecord(id){
-const a=readList(RECORD_KEY);
-const x=a.find(v=>v.id===id);
-if(!x)return;
+const list=readList(RECORD_KEY);
+const item=list.find(x=>x.id===id);
+if(!item)return;
 
-const title=prompt('글 제목',x.title);
-if(title===null)return;
-if(!title.trim())return alert('제목을 입력해 주세요.');
+modal(`
+<div class="modalhead">
+<h3>글 수정</h3>
+<button class="close" onclick="closeModal()">×</button>
+</div>
 
-const body=prompt('글 내용',x.body||'');
-if(body===null)return;
+<div class="field">
+<label>글 제목</label>
+<input id="editRecordTitle" value="${esc(item.title)}">
+</div>
 
-x.title=title.trim();
-x.body=body;
-writeList(RECORD_KEY,a);
+<div class="field">
+<label>글 내용</label>
+<textarea id="editRecordBody">${esc(item.body||'')}</textarea>
+</div>
+
+<div class="item-actions">
+<button class="btn primary" onclick="saveEditedRecord('${item.id}')">수정 내용 저장</button>
+</div>
+`);
+}
+
+function saveEditedRecord(id){
+const list=readList(RECORD_KEY);
+const item=list.find(x=>x.id===id);
+if(!item)return;
+
+const title=$('editRecordTitle').value.trim();
+const body=$('editRecordBody').value;
+
+if(!title){
+alert('글 제목을 입력해 주세요.');
+return;
+}
+
+if(!body.trim()){
+alert('글 내용을 입력해 주세요.');
+return;
+}
+
+item.title=title;
+item.body=body;
+item.updated=new Date().toLocaleString('ko-KR');
+
+if(writeList(RECORD_KEY,list)){
+closeModal();
 renderRecords();
+}
 }
 
 function deleteRecord(id){
@@ -1948,52 +2348,79 @@ $('galleryList').innerHTML=list.map(x=>`
 renderDashboard();
 }
 
+/* 그림 파일 업로드 */
 function addGalleryItem(){
-const title=prompt('그림 제목을 입력해 주세요.','MY ART');
-if(title===null)return;
+modal(`
+<div class="modalhead">
+<h3>그림 추가</h3>
+<button class="close" onclick="closeModal()">×</button>
+</div>
 
-const url=prompt('이미지 주소(URL)를 입력하거나 취소를 눌러 파일을 선택해 주세요.','');
+<div class="upload-help">
+사진첩이나 컴퓨터의 파일에서 이미지를 선택해 주세요.
+이미지 주소를 입력할 필요가 없어요.
+</div>
 
-if(url===null){
-const picker=document.createElement('input');
-picker.type='file';
-picker.accept='image/*';
+<div class="field">
+<label>그림 제목</label>
+<input id="galleryTitleInput" placeholder="MY ART">
+</div>
 
-picker.onchange=()=>{
-const file=picker.files[0];
-if(!file)return;
+<div class="field">
+<label>이미지 파일 선택</label>
+<input id="galleryFileInput" type="file" accept="image/*">
+</div>
+
+<p class="muted">이미지는 1.5MB 이하로 선택해 주세요.</p>
+
+<div class="item-actions">
+<button class="btn primary" onclick="uploadGalleryItem()">그림 앨범에 추가</button>
+</div>
+`);
+}
+
+function uploadGalleryItem(){
+const title=$('galleryTitleInput').value.trim()||'MY ART';
+const file=$('galleryFileInput').files[0];
+
+if(!file){
+alert('업로드할 그림 파일을 선택해 주세요.');
+return;
+}
+
+if(!file.type.startsWith('image/')){
+alert('이미지 파일만 업로드할 수 있어요.');
+return;
+}
 
 if(file.size>1.5*1024*1024){
 alert('이미지는 1.5MB 이하로 등록해 주세요.');
 return;
 }
 
-const r=new FileReader();
-r.onload=()=>saveGallery(title,r.result);
-r.readAsDataURL(file);
+const reader=new FileReader();
+
+reader.onload=()=>{
+saveGallery(title,reader.result);
+closeModal();
 };
 
-picker.click();
-return;
-}
-
-if(!/^https?:\/\//i.test(url)){
-return alert('이미지 주소는 http:// 또는 https://로 시작해야 해요.');
-}
-
-saveGallery(title,url);
+reader.onerror=()=>alert('이미지를 불러오지 못했어요.');
+reader.readAsDataURL(file);
 }
 
 function saveGallery(title,src){
-const a=readList(GALLERY_KEY);
+const list=readList(GALLERY_KEY);
 
-a.unshift({
+list.unshift({
 id:uid(),
 title:(title||'MY ART').trim()||'MY ART',
 src
 });
 
-if(writeList(GALLERY_KEY,a))renderGallery();
+if(writeList(GALLERY_KEY,list)){
+renderGallery();
+}
 }
 
 function deleteGalleryItem(id){
@@ -2127,6 +2554,7 @@ el.style.display=isShareButton?'':'none';
 });
 }
 
+$('logSelect').style.display='none';
 document.querySelector('.composer').style.display='none';
 document.querySelector('.note').textContent='공유된 대화를 읽기 전용으로 보고 있어요.';
 
@@ -2192,28 +2620,7 @@ showCategory('trpg');
 renderSharedView();
 showPage('shared');
 }else{
-try{
-const data=JSON.parse(localStorage.getItem(KEY)||'null');
-
-if(data){
-state={
-title:data.title||'SESSION 01',
-narrationName:data.narrationName||'나레이션',
-narrationImage:data.narrationImage||'',
-people:Array.isArray(data.people)?data.people:[],
-messages:Array.isArray(data.messages)?data.messages:[]
-};
-}
-}catch(e){
-state={
-title:'SESSION 01',
-narrationName:'나레이션',
-narrationImage:'',
-people:[],
-messages:[]
-};
-}
-
+initializeLogs();
 render();
 renderDashboard();
 showCategory('trpg');
