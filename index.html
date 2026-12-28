@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -6,183 +7,857 @@
 <title>BLUE ARCHIVE</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Nunito:wght@400;600;700;800&display=swap');
-:root{--blue:#a9d9f4;--dark:#75bce4;--light:#eaf7ff;--pale:#f4fbff;--ink:#526d82;--muted:#9bb0c0;--paper:#fff;--line:#d8ebf6;--shadow:0 12px 35px rgba(111,170,205,.13)}
+
+:root{
+--blue:#a9d9f4;
+--dark:#75bce4;
+--light:#eaf7ff;
+--pale:#f4fbff;
+--ink:#526d82;
+--muted:#9bb0c0;
+--paper:#fff;
+--line:#d8ebf6;
+--shadow:0 12px 35px rgba(111,170,205,.13)
+}
+
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Nunito,'Gowun Dodum',sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#d8f1ff,transparent 30%),linear-gradient(145deg,#e4f5ff,#f3f9ff)}
-body.dark{--blue:#456d91;--dark:#719cc0;--light:#263f58;--pale:#1c3045;--ink:#e0edf7;--muted:#9bb0c0;--paper:#1e3348;--line:#344e65;background:linear-gradient(145deg,#102235,#1a3046)}
+
+body{
+margin:0;
+min-height:100vh;
+font-family:Nunito,'Gowun Dodum',sans-serif;
+color:var(--ink);
+background:radial-gradient(circle at 15% 10%,#d8f1ff,transparent 30%),linear-gradient(145deg,#e4f5ff,#f3f9ff)
+}
+
+body.dark{
+--blue:#456d91;
+--dark:#719cc0;
+--light:#263f58;
+--pale:#1c3045;
+--ink:#e0edf7;
+--muted:#9bb0c0;
+--paper:#1e3348;
+--line:#344e65;
+background:linear-gradient(145deg,#102235,#1a3046)
+}
+
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-.app{max-width:1500px;margin:auto;min-height:100vh;padding:22px;display:flex;gap:22px}
-.sidebar{width:245px;flex-shrink:0;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px 16px;box-shadow:var(--shadow);height:calc(100vh - 44px);position:sticky;top:22px}
-.brand{text-align:center;border-bottom:1px solid var(--line);padding:8px 0 20px}
-.brand h1{font-size:22px;letter-spacing:3px;margin:0;color:var(--dark)}
-.brand p{font-size:10px;letter-spacing:1.5px;color:var(--muted)}
+
+.app{
+max-width:1500px;
+margin:auto;
+min-height:100vh;
+padding:22px;
+display:flex;
+gap:22px
+}
+
+.sidebar{
+width:245px;
+flex-shrink:0;
+background:var(--paper);
+border:1px solid var(--line);
+border-radius:24px;
+padding:22px 16px;
+box-shadow:var(--shadow);
+height:calc(100vh - 44px);
+position:sticky;
+top:22px
+}
+
+.brand{
+text-align:center;
+border-bottom:1px solid var(--line);
+padding:8px 0 20px
+}
+
+.brand h1{
+font-size:22px;
+letter-spacing:3px;
+margin:0;
+color:var(--dark)
+}
+
+.brand p{
+font-size:10px;
+letter-spacing:1.5px;
+color:var(--muted)
+}
+
 .profile{text-align:center;padding:22px 0}
-.profile img{width:95px;height:95px;object-fit:cover;border-radius:50%;border:5px solid var(--light)}
+
+.profile img{
+width:95px;
+height:95px;
+object-fit:cover;
+border-radius:50%;
+border:5px solid var(--light)
+}
+
 .profile h3{font-size:15px;margin:10px 0 3px}
 .profile p{font-size:11px;color:var(--muted);margin:0}
-.bgm-player{margin:2px 0 15px;padding:12px;border:1px solid var(--line);border-radius:15px;background:var(--pale)}
-.bgm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.bgm-title{font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--dark)}
+
+.profile-edit{
+margin-top:10px;
+padding:6px 12px;
+border:1px solid var(--line);
+border-radius:10px;
+background:var(--pale);
+color:var(--muted);
+font-size:10px
+}
+
+.profile-edit:hover{
+color:var(--dark);
+background:var(--light)
+}
+
+.bgm-player{
+margin:2px 0 15px;
+padding:12px;
+border:1px solid var(--line);
+border-radius:15px;
+background:var(--pale)
+}
+
+.bgm-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:8px
+}
+
+.bgm-title{
+font-size:10px;
+font-weight:800;
+letter-spacing:1.2px;
+color:var(--dark)
+}
+
 .bgm-status{font-size:9px;color:var(--muted)}
 .bgm-controls{display:flex;align-items:center;gap:6px}
-.bgm-btn{border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);height:29px;min-width:30px}
-.bgm-btn.play{background:var(--dark);color:white;border-color:var(--dark)}
-.bgm-volume{width:100%;min-width:0;accent-color:var(--dark)}
-.bgm-help{font-size:9px;color:var(--muted);line-height:1.5;margin:7px 0 0}
-.nav-title{font-size:10px;letter-spacing:2px;color:var(--muted);padding:14px 10px 6px}
-.nav-btn,.theme{width:100%;text-align:left;padding:11px 13px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-size:13px;margin:2px 0}
-.nav-btn.active,.nav-btn:hover{background:var(--light);color:var(--dark)}
-.theme{margin-top:18px;border:1px solid var(--line);background:var(--pale);text-align:center}
+
+.bgm-btn{
+border:1px solid var(--line);
+border-radius:9px;
+background:var(--paper);
+color:var(--ink);
+height:29px;
+min-width:30px
+}
+
+.bgm-btn.play{
+background:var(--dark);
+color:white;
+border-color:var(--dark)
+}
+
+.bgm-volume{
+width:100%;
+min-width:0;
+accent-color:var(--dark)
+}
+
+.bgm-help{
+font-size:9px;
+color:var(--muted);
+line-height:1.5;
+margin:7px 0 0
+}
+
+.nav-title{
+font-size:10px;
+letter-spacing:2px;
+color:var(--muted);
+padding:14px 10px 6px
+}
+
+.nav-btn,.theme{
+width:100%;
+text-align:left;
+padding:11px 13px;
+border:0;
+border-radius:12px;
+background:transparent;
+color:var(--ink);
+font-size:13px;
+margin:2px 0
+}
+
+.nav-btn.active,.nav-btn:hover{
+background:var(--light);
+color:var(--dark)
+}
+
+.theme{
+margin-top:18px;
+border:1px solid var(--line);
+background:var(--pale);
+text-align:center
+}
+
 .main{flex:1;min-width:0}
-.topbar{display:flex;justify-content:space-between;margin:4px 0 20px;color:var(--muted);font-size:12px}
-.hero{padding:30px;border-radius:22px;background:linear-gradient(120deg,#cdeeff,#e7e0fb);color:#55758f;margin-bottom:18px}
-.dark .hero{background:linear-gradient(120deg,#263f58,#403858);color:#e0edf7}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+margin:4px 0 20px;
+color:var(--muted);
+font-size:12px
+}
+
+.hero{
+padding:30px;
+border-radius:22px;
+background:linear-gradient(120deg,#cdeeff,#e7e0fb);
+color:#55758f;
+margin-bottom:18px
+}
+
+.dark .hero{
+background:linear-gradient(120deg,#263f58,#403858);
+color:#e0edf7
+}
+
 .hero small{letter-spacing:3px;font-size:10px}
 .hero h2{font-size:27px;margin:10px 0 5px}
 .hero p{font-size:12px;margin:0}
-.heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:18px 0 12px}
+
+.heading{
+display:flex;
+justify-content:space-between;
+align-items:end;
+gap:12px;
+margin:18px 0 12px
+}
+
 .heading h2{font-size:21px;margin:0}
 .heading p{font-size:12px;color:var(--muted);margin:5px 0 0}
-.room{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
-.roomtop{padding:15px;background:var(--pale);border-bottom:1px solid var(--line);display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.roomtitle{font-weight:800;color:var(--dark);font-size:16px;border:0;background:transparent;min-width:150px}
+
+.room{
+background:var(--paper);
+border:1px solid var(--line);
+border-radius:20px;
+overflow:hidden;
+box-shadow:var(--shadow)
+}
+
+.roomtop{
+padding:15px;
+background:var(--pale);
+border-bottom:1px solid var(--line);
+display:flex;
+gap:10px;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap
+}
+
+.roomtitle{
+font-weight:800;
+color:var(--dark);
+font-size:16px;
+border:0;
+background:transparent;
+min-width:150px
+}
+
 .tools{display:flex;gap:6px;flex-wrap:wrap}
-.btn{border:1px solid var(--line);background:var(--pale);color:var(--ink);padding:8px 11px;border-radius:10px;font-size:11px}
-.btn.primary{background:var(--dark);border-color:var(--dark);color:white}
+
+.btn{
+border:1px solid var(--line);
+background:var(--pale);
+color:var(--ink);
+padding:8px 11px;
+border-radius:10px;
+font-size:11px
+}
+
+.btn.primary{
+background:var(--dark);
+border-color:var(--dark);
+color:white
+}
+
 .btn.danger{color:#c87989;background:#fff5f6}
-.members{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid var(--line);align-items:center;min-height:52px}
-.member{display:flex;align-items:center;gap:6px;padding:5px 9px;background:var(--pale);border-radius:30px;font-size:11px;white-space:nowrap}
-.member img,.mini{width:25px;height:25px;object-fit:cover;border-radius:50%;background:var(--light);display:grid;place-items:center}
-.chat{height:min(58vh,620px);min-height:320px;overflow-y:auto;padding:20px;background:linear-gradient(180deg,var(--paper),var(--pale))}
-.empty{text-align:center;color:var(--muted);font-size:12px;padding:80px 10px;line-height:2}
+
+.members{
+display:flex;
+gap:8px;
+overflow-x:auto;
+padding:10px 14px;
+border-bottom:1px solid var(--line);
+align-items:center;
+min-height:52px
+}
+
+.member{
+display:flex;
+align-items:center;
+gap:6px;
+padding:5px 9px;
+background:var(--pale);
+border-radius:30px;
+font-size:11px;
+white-space:nowrap
+}
+
+.member img,.mini{
+width:25px;
+height:25px;
+object-fit:cover;
+border-radius:50%;
+background:var(--light);
+display:grid;
+place-items:center
+}
+
+.chat{
+height:min(58vh,620px);
+min-height:320px;
+overflow-y:auto;
+padding:20px;
+background:linear-gradient(180deg,var(--paper),var(--pale))
+}
+
+.empty{
+text-align:center;
+color:var(--muted);
+font-size:12px;
+padding:80px 10px;
+line-height:2
+}
+
 .empty .empty-icon{font-size:38px;margin-bottom:12px}
 .empty p{margin:5px 0 15px}
-.line{display:flex;gap:9px;align-items:flex-start;margin:13px 0;max-width:85%}
-.avatar{width:38px;height:38px;flex-shrink:0;object-fit:cover;border-radius:50%;background:var(--light)}
+
+.line{
+display:flex;
+gap:9px;
+align-items:flex-start;
+margin:13px 0;
+max-width:85%
+}
+
+.avatar{
+width:38px;
+height:38px;
+flex-shrink:0;
+object-fit:cover;
+border-radius:50%;
+background:var(--light)
+}
+
 .bubblewrap{min-width:0}
-.speaker{font-size:11px;color:var(--muted);margin:0 0 5px 3px}
-.bubble{background:var(--light);border:1px solid var(--line);padding:10px 13px;border-radius:4px 15px 15px 15px;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-.roll-output{margin-top:9px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--pale);font-size:11px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
-.roll-label{display:block;margin-bottom:4px;font-size:9px;font-weight:800;letter-spacing:1px;color:var(--muted)}
-.roll-output.success{border-color:#b8dfce;background:#f0faf5;color:#426c59}
-.roll-output.failure{border-color:#e9c7cd;background:#fff5f6;color:#9a6570}
-.roll-output.critical{border-color:#d9c9ed;background:#f8f3ff;color:#765b9b}
-.dark .roll-output.success{background:#203d36;color:#c3ead7;border-color:#426b5c}
-.dark .roll-output.failure{background:#472f3a;color:#f0c5d0;border-color:#76505e}
-.dark .roll-output.critical{background:#382f4a;color:#dfcef8;border-color:#695487}
-.gmline .roll-output{text-align:left;max-width:560px;margin:10px auto 0}
+
+.speaker{
+font-size:11px;
+color:var(--muted);
+margin:0 0 5px 3px
+}
+
+.bubble{
+background:var(--light);
+border:1px solid var(--line);
+padding:10px 13px;
+border-radius:4px 15px 15px 15px;
+font-size:13px;
+line-height:1.7;
+white-space:pre-wrap;
+overflow-wrap:anywhere
+}
+
+.roll-output{
+margin-top:9px;
+padding:9px 11px;
+border:1px solid var(--line);
+border-radius:10px;
+background:var(--pale);
+font-size:11px;
+line-height:1.65;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+color:var(--ink)
+}
+
+.roll-label{
+display:block;
+margin-bottom:4px;
+font-size:9px;
+font-weight:800;
+letter-spacing:1px;
+color:var(--muted)
+}
+
+.roll-output.success{
+border-color:#b8dfce;
+background:#f0faf5;
+color:#426c59
+}
+
+.roll-output.failure{
+border-color:#e9c7cd;
+background:#fff5f6;
+color:#9a6570
+}
+
+.roll-output.critical{
+border-color:#d9c9ed;
+background:#f8f3ff;
+color:#765b9b
+}
+
+.dark .roll-output.success{
+background:#203d36;
+color:#c3ead7;
+border-color:#426b5c
+}
+
+.dark .roll-output.failure{
+background:#472f3a;
+color:#f0c5d0;
+border-color:#76505e
+}
+
+.dark .roll-output.critical{
+background:#382f4a;
+color:#dfcef8;
+border-color:#695487
+}
+
+.gmline .roll-output{
+text-align:left;
+max-width:560px;
+margin:10px auto 0
+}
+
 .stamp{font-size:9px;color:var(--muted);margin:4px 3px}
-.gmline{text-align:center;margin:20px auto;max-width:90%;font-size:12px;line-height:1.8;color:var(--muted);white-space:pre-wrap}
-.gmline strong{display:block;font-size:10px;letter-spacing:2px;margin-bottom:3px;color:var(--dark)}
-.composer{padding:13px;border-top:1px solid var(--line);background:var(--paper)}
-.compose{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:8px;align-items:end}
-.input,.message{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--pale);color:var(--ink);padding:11px;font-size:12px}
-.message{min-height:46px;max-height:150px;resize:vertical;line-height:1.6}
+
+.gmline{
+text-align:center;
+margin:20px auto;
+max-width:90%;
+font-size:12px;
+line-height:1.8;
+color:var(--muted);
+white-space:pre-wrap
+}
+
+.gmline strong{
+display:block;
+font-size:10px;
+letter-spacing:2px;
+margin-bottom:3px;
+color:var(--dark)
+}
+
+.composer{
+padding:13px;
+border-top:1px solid var(--line);
+background:var(--paper)
+}
+
+.compose{
+display:grid;
+grid-template-columns:150px minmax(0,1fr) auto;
+gap:8px;
+align-items:end
+}
+
+.input,.message{
+width:100%;
+border:1px solid var(--line);
+border-radius:11px;
+background:var(--pale);
+color:var(--ink);
+padding:11px;
+font-size:12px
+}
+
+.message{
+min-height:46px;
+max-height:150px;
+resize:vertical;
+line-height:1.6
+}
+
 .hint{font-size:10px;color:var(--muted);margin:8px 2px 0}
-.note{padding:12px;background:var(--light);border-radius:12px;font-size:11px;line-height:1.7;color:var(--muted);margin-top:12px}
+
+.note{
+padding:12px;
+background:var(--light);
+border-radius:12px;
+font-size:11px;
+line-height:1.7;
+color:var(--muted);
+margin-top:12px
+}
+
 .page{display:none}
 .page.active{display:block}
-.dash-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
-.dash-card,.content-card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow)}
-.dash-card b{display:block;font-size:24px;color:var(--dark);margin:7px 0}
-.dash-card span,.content-card small{font-size:11px;color:var(--muted)}
-.item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.item-card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}
+
+.dash-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:12px;
+margin:18px 0
+}
+
+.dash-card,.content-card{
+background:var(--paper);
+border:1px solid var(--line);
+border-radius:17px;
+padding:17px;
+box-shadow:var(--shadow)
+}
+
+.dash-card b{
+display:block;
+font-size:24px;
+color:var(--dark);
+margin:7px 0
+}
+
+.dash-card span,.content-card small{
+font-size:11px;
+color:var(--muted)
+}
+
+.item-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+gap:12px
+}
+
+.item-card{
+background:var(--paper);
+border:1px solid var(--line);
+border-radius:15px;
+padding:14px;
+min-width:0
+}
+
 .item-card h3{font-size:15px;margin:0 0 7px}
-.item-card p{font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-.item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.gallery-img{width:100%;height:180px;object-fit:cover;border-radius:10px;background:var(--light)}
-.section-intro{font-size:12px;color:var(--muted);margin:6px 0 15px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.field textarea{width:100%;min-height:90px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--pale);color:var(--ink);resize:vertical}
-.empty-panel{text-align:center;padding:38px 15px;color:var(--muted);background:var(--pale);border-radius:14px;font-size:12px;line-height:1.8}
-.modalbg{position:fixed;inset:0;background:#20384c88;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+
+.item-card p{
+font-size:12px;
+line-height:1.7;
+white-space:pre-wrap;
+overflow-wrap:anywhere
+}
+
+.item-actions{
+display:flex;
+gap:6px;
+flex-wrap:wrap;
+margin-top:10px
+}
+
+.gallery-img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:10px;
+background:var(--light)
+}
+
+.section-intro{
+font-size:12px;
+color:var(--muted);
+margin:6px 0 15px
+}
+
+.form-row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px
+}
+
+.field textarea{
+width:100%;
+min-height:90px;
+padding:10px;
+border:1px solid var(--line);
+border-radius:10px;
+background:var(--pale);
+color:var(--ink);
+resize:vertical
+}
+
+.empty-panel{
+text-align:center;
+padding:38px 15px;
+color:var(--muted);
+background:var(--pale);
+border-radius:14px;
+font-size:12px;
+line-height:1.8
+}
+
+.modalbg{
+position:fixed;
+inset:0;
+background:#20384c88;
+display:none;
+align-items:center;
+justify-content:center;
+padding:16px;
+z-index:10
+}
+
 .modalbg.show{display:flex}
-.modal{width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:var(--shadow)}
-.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+
+.modal{
+width:min(560px,100%);
+max-height:88vh;
+overflow:auto;
+background:var(--paper);
+border:1px solid var(--line);
+border-radius:19px;
+padding:20px;
+box-shadow:var(--shadow)
+}
+
+.modalhead{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px
+}
+
 .modalhead h3{margin:0}
 .close{border:0;background:transparent;color:var(--muted);font-size:22px}
+
 .field{margin:12px 0}
-.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
-.field input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--pale);color:var(--ink)}
-.personrow,.backrow{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}
-.personrow img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+
+.field label{
+display:block;
+font-size:11px;
+color:var(--muted);
+margin-bottom:6px
+}
+
+.field input{
+width:100%;
+padding:10px;
+border:1px solid var(--line);
+border-radius:10px;
+background:var(--pale);
+color:var(--ink)
+}
+
+.personrow,.backrow{
+display:flex;
+align-items:center;
+gap:9px;
+padding:10px 0;
+border-bottom:1px solid var(--line)
+}
+
+.personrow img{
+width:38px;
+height:38px;
+border-radius:50%;
+object-fit:cover
+}
+
 .personrow .grow,.backrow .grow{flex:1;min-width:0}
+
 .muted{font-size:10px;color:var(--muted)}
-.sharebox{width:100%;min-height:85px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--pale);color:var(--ink);word-break:break-all}
-.share-description{font-size:12px;line-height:1.7;color:var(--muted);margin:5px 0 12px}
-.share-status{font-size:10px;color:var(--muted);margin-top:9px;line-height:1.6}
-@media(max-width:850px){.app{padding:12px;gap:12px}.sidebar{width:190px;padding:15px 10px;height:calc(100vh - 24px);top:12px}}
-@media(max-width:650px){.dash-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.app{display:block;padding:10px}.sidebar{width:100%;height:auto;position:relative;top:0;margin-bottom:13px}.profile{padding:12px}.profile img{width:70px;height:70px}.sidebar nav{display:grid;grid-template-columns:repeat(2,1fr)}.nav-title{grid-column:1/-1}.compose{grid-template-columns:1fr}.chat{height:55vh;padding:13px}.line{max-width:96%}.hero{padding:23px}.hero h2{font-size:23px}}
+
+.sharebox{
+width:100%;
+min-height:85px;
+padding:10px;
+border:1px solid var(--line);
+border-radius:10px;
+background:var(--pale);
+color:var(--ink);
+word-break:break-all
+}
+
+.share-description{
+font-size:12px;
+line-height:1.7;
+color:var(--muted);
+margin:5px 0 12px
+}
+
+.share-status{
+font-size:10px;
+color:var(--muted);
+margin-top:9px;
+line-height:1.6
+}
+
+/* 공유 콘텐츠 화면 */
+.shared-panel{
+background:var(--paper);
+border:1px solid var(--line);
+border-radius:20px;
+padding:24px;
+box-shadow:var(--shadow);
+max-width:900px;
+margin:12px auto
+}
+
+.shared-panel h2{
+color:var(--dark);
+font-size:23px;
+margin:0 0 10px
+}
+
+.shared-date{
+font-size:11px;
+color:var(--muted);
+margin-bottom:20px
+}
+
+.shared-body{
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+line-height:1.9;
+font-size:14px
+}
+
+.shared-art{
+display:block;
+max-width:100%;
+max-height:75vh;
+object-fit:contain;
+margin:18px auto 0;
+border-radius:12px
+}
+
+.shared-caption{
+color:var(--muted);
+font-size:12px;
+line-height:1.7
+}
+
+@media(max-width:850px){
+.app{padding:12px;gap:12px}
+.sidebar{
+width:190px;
+padding:15px 10px;
+height:calc(100vh - 24px);
+top:12px
+}
+}
+
+@media(max-width:650px){
+.dash-grid{grid-template-columns:1fr}
+.form-row{grid-template-columns:1fr}
+.app{display:block;padding:10px}
+.sidebar{
+width:100%;
+height:auto;
+position:relative;
+top:0;
+margin-bottom:13px
+}
+.profile{padding:12px}
+.profile img{width:70px;height:70px}
+.sidebar nav{display:grid;grid-template-columns:repeat(3,1fr)}
+.nav-title{grid-column:1/-1}
+.compose{grid-template-columns:1fr}
+.chat{height:55vh;padding:13px}
+.line{max-width:96%}
+.hero{padding:23px}
+.hero h2{font-size:23px}
+.shared-panel{padding:16px}
+}
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <aside class="sidebar">
-<div class="brand"><h1>BLUE ARCHIVE</h1><p>RECORD YOUR OWN STORY</p></div>
+
+<div class="brand">
+<h1>BLUE ARCHIVE</h1>
+<p>RECORD YOUR OWN STORY</p>
+</div>
+
 <div class="profile">
 <img id="profileImage" src="https://placehold.co/200x200/eaf7ff/75bce4?text=PROFILE" alt="프로필">
 <h3 id="profileName">MY ARCHIVE</h3>
 <p id="profileIntro">a little archive of my days</p>
+<button class="profile-edit" onclick="editProfile()">⚙ 프로필 설정</button>
 </div>
 
 <div class="bgm-player">
-  <div class="bgm-head">
-    <span class="bgm-title">♫ BACKGROUND MUSIC</span>
-    <span class="bgm-status" id="bgmStatus">READY</span>
-  </div>
-  <div class="bgm-controls">
-    <button class="bgm-btn play" id="bgmPlay" type="button" aria-label="재생">▶</button>
-    <button class="bgm-btn" id="bgmMute" type="button" aria-label="음소거">♫</button>
-    <input class="bgm-volume" id="bgmVolume" type="range" min="0" max="1" step="0.01" value="0.35" aria-label="음량 조절">
-  </div>
-  <p class="bgm-help" id="bgmHelp">음악이 자동 재생되지 않으면 재생 버튼을 눌러주세요.</p>
-  <audio id="bgmAudio" loop preload="none"></audio>
+<div class="bgm-head">
+<span class="bgm-title">♫ BACKGROUND MUSIC</span>
+<span class="bgm-status" id="bgmStatus">READY</span>
+</div>
+
+<div class="bgm-controls">
+<button class="bgm-btn play" id="bgmPlay" type="button" aria-label="재생">▶</button>
+<button class="bgm-btn" id="bgmMute" type="button" aria-label="음소거">♫</button>
+<input class="bgm-volume" id="bgmVolume" type="range" min="0" max="1" step="0.01" value="0.35" aria-label="음량 조절">
+</div>
+
+<p class="bgm-help" id="bgmHelp">음악이 자동 재생되지 않으면 재생 버튼을 눌러주세요.</p>
+<audio id="bgmAudio" loop preload="none"></audio>
 </div>
 
 <nav>
 <div class="nav-title">ARCHIVE</div>
-<button class="nav-btn active" data-page="home" onclick="showPage('home')">⌂ HOME</button>
-<button class="nav-btn" data-page="projects" onclick="showPage('projects')">▣ PROJECTS</button>
-<button class="nav-btn" data-page="records" onclick="showPage('records')">▤ RECORDS</button>
-<button class="nav-btn" data-page="gallery" onclick="showPage('gallery')">▧ GALLERY</button>
-<button class="nav-btn" onclick="editProfile()">⚙ PROFILE</button>
+<button class="nav-btn active" data-page="trpg" onclick="showCategory('trpg')">♧ TRPG 로그</button>
+<button class="nav-btn" data-page="records" onclick="showPage('records')">▤ 글</button>
+<button class="nav-btn" data-page="gallery" onclick="showPage('gallery')">▧ 그림</button>
 </nav>
+
 <button class="theme" id="themeBtn" onclick="toggleTheme()">다크 모드</button>
+
 </aside>
 
 <main class="main">
-<div class="topbar"><span id="crumb">ARCHIVE / HOME</span><span id="today"></span></div>
+
+<div class="topbar">
+<span id="crumb">ARCHIVE / HOME</span>
+<span id="today"></span>
+</div>
 
 <section class="page active" id="page-home">
+
 <section class="hero">
 <small>WELCOME TO YOUR ARCHIVE</small>
 <h2>Keep your moments.</h2>
 <p>당신의 이야기와 프로젝트, 대화를 차곡차곡 모아두는 작은 공간.</p>
 </section>
+
 <div class="dash-grid">
 <div class="dash-card"><span>PROJECTS</span><b id="homeProjectCount">0</b><span>진행 중인 프로젝트</span></div>
 <div class="dash-card"><span>RECORDS</span><b id="homeRecordCount">0</b><span>기록한 이야기</span></div>
 <div class="dash-card"><span>GALLERY</span><b id="homeGalleryCount">0</b><span>보관한 이미지</span></div>
 </div>
+
 <div class="content-card">
 <h3>MY ARCHIVE</h3>
 <p class="section-intro">나만의 프로젝트와 일상 기록, 이미지 앨범, 대화 기록을 이곳에서 관리해 보세요.</p>
 <div class="item-actions">
 <button class="btn primary" onclick="showPage('projects')">프로젝트 관리</button>
-<button class="btn" onclick="showPage('records')">기록 작성</button>
-<button class="btn" onclick="showPage('gallery')">앨범 열기</button>
+<button class="btn" onclick="showPage('records')">글 모아보기</button>
+<button class="btn" onclick="showPage('gallery')">그림 앨범 열기</button>
 </div>
 </div>
 
-<div class="heading">
-<div><h2>CHAT ARCHIVE</h2><p>대화와 세션 로그를 HOME에서 바로 관리해요.</p></div>
+<div class="heading" id="chatArchive">
+<div>
+<h2>TRPG 로그</h2>
+<p>대화와 세션 로그를 HOME에서 바로 관리해요.</p>
+</div>
 </div>
 
 <section class="room">
 <div class="roomtop">
 <input class="roomtitle" id="roomTitle" value="SESSION 01" aria-label="대화방 이름" onchange="saveRoomTitle()">
+
 <div class="tools">
 <button class="btn" onclick="openPeople()">♙ 인물 관리</button>
 <button class="btn" onclick="editNarrationName()">나레이션 이름 변경</button>
@@ -195,8 +870,10 @@ button{cursor:pointer}
 <button class="btn danger" onclick="clearChat()">대화 초기화</button>
 </div>
 </div>
+
 <div class="members" id="members"></div>
 <div class="chat" id="chat"></div>
+
 <div class="composer">
 <div class="compose">
 <select class="input" id="speaker"><option value="gm">나레이션</option></select>
@@ -206,7 +883,14 @@ button{cursor:pointer}
 <div class="hint">나레이션을 선택하면 말풍선 없이 가운데 정렬로 표시돼요.</div>
 </div>
 </section>
-<div class="note">대화와 인물 정보는 이 브라우저에 자동 저장돼요. 브라우저에 백업은 이 기기의 보관함에 저장하고, 대화 공유는 읽기 전용 링크를 만들어요. 다른 기기에서도 이어서 사용하려면 JSON 파일로 내보내세요.</div>
+
+<div class="note">
+대화와 인물 정보는 이 브라우저에 자동 저장돼요.
+브라우저에 백업은 이 기기의 보관함에 저장하고,
+대화 공유는 읽기 전용 링크를 만들어요.
+다른 기기에서도 이어서 사용하려면 JSON 파일로 내보내세요.
+</div>
+
 </section>
 
 <section class="page" id="page-projects">
@@ -219,27 +903,36 @@ button{cursor:pointer}
 
 <section class="page" id="page-records">
 <div class="heading">
-<div><h2>RECORDS</h2><p>생각과 일상을 날짜와 함께 기록해요.</p></div>
-<button class="btn primary" onclick="addRecord()">＋ 기록 작성</button>
+<div><h2>글</h2><p>작성한 글과 이야기, 문장을 날짜와 함께 모아둬요.</p></div>
+<button class="btn primary" onclick="addRecord()">＋ 글 작성</button>
 </div>
 <div class="item-grid" id="recordList"></div>
 </section>
 
 <section class="page" id="page-gallery">
 <div class="heading">
-<div><h2>GALLERY</h2><p>이미지 주소 또는 파일을 등록해 앨범처럼 보관해요.</p></div>
-<button class="btn primary" onclick="addGalleryItem()">＋ 이미지 추가</button>
+<div><h2>그림</h2><p>직접 그린 그림과 소중한 이미지를 앨범처럼 보관해요.</p></div>
+<button class="btn primary" onclick="addGalleryItem()">＋ 그림 추가</button>
 </div>
 <div class="item-grid" id="galleryList"></div>
+</section>
+
+<section class="page" id="page-shared">
+<div class="heading">
+<div><h2 id="sharedCategoryTitle">공유된 자료</h2><p>공유받은 읽기 전용 콘텐츠입니다.</p></div>
+</div>
+<div id="sharedContent"></div>
 </section>
 
 </main>
 </div>
 
-<div class="modalbg" id="modalbg" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
+<div class="modalbg" id="modalbg" onclick="if(event.target===this)closeModal()">
+<div class="modal" id="modal"></div>
+</div>
 
 <script>
-// BGM
+/* BGM */
 const BGM_URL='./01_Moonlit%20Past.mp3';
 const bgmAudio=document.getElementById('bgmAudio');
 const bgmPlay=document.getElementById('bgmPlay');
@@ -250,94 +943,142 @@ const bgmHelp=document.getElementById('bgmHelp');
 let bgmReady=false;
 
 function updateBgmUI(){
-  bgmPlay.textContent=bgmAudio.paused?'▶':'Ⅱ';
-  bgmMute.textContent=(bgmAudio.muted||bgmAudio.volume===0)?'×':'♫';
+bgmPlay.textContent=bgmAudio.paused?'▶':'Ⅱ';
+bgmMute.textContent=(bgmAudio.muted||bgmAudio.volume===0)?'×':'♫';
 }
 
 (function setupBGM(){
-  const savedVolume=localStorage.getItem('blueArchiveBgmVolume');
-  const savedMute=localStorage.getItem('blueArchiveBgmMuted')==='1';
-  bgmAudio.volume=savedVolume===null?0.35:Math.max(0,Math.min(1,Number(savedVolume)));
-  bgmAudio.muted=savedMute;
-  bgmVolume.value=bgmAudio.volume;
-  bgmAudio.src=new URL(BGM_URL,document.baseURI).href;
-  bgmAudio.preload='auto';
-  bgmAudio.load();
-  bgmReady=true;
-  bgmStatus.textContent='음악 불러오는 중';
-  bgmAudio.addEventListener('canplay',()=>{
-    bgmStatus.textContent='READY';
-    bgmHelp.textContent='음악이 준비됐어요. 자동 재생이 안 되면 ▶ 버튼을 눌러주세요.';
-  },{once:true});
-  bgmAudio.play().then(()=>{
-    bgmStatus.textContent='PLAYING';
-    updateBgmUI();
-  }).catch(()=>{
-    bgmStatus.textContent='READY';
-    bgmHelp.textContent='자동 재생이 제한되었어요. ▶ 버튼을 눌러 음악을 재생해 주세요.';
-    updateBgmUI();
-  });
-  updateBgmUI();
+const savedVolume=localStorage.getItem('blueArchiveBgmVolume');
+const savedMute=localStorage.getItem('blueArchiveBgmMuted')==='1';
+
+bgmAudio.volume=savedVolume===null?0.35:Math.max(0,Math.min(1,Number(savedVolume)));
+bgmAudio.muted=savedMute;
+bgmVolume.value=bgmAudio.volume;
+
+bgmAudio.src=new URL(BGM_URL,document.baseURI).href;
+bgmAudio.preload='auto';
+bgmAudio.load();
+bgmReady=true;
+bgmStatus.textContent='음악 불러오는 중';
+
+bgmAudio.addEventListener('canplay',()=>{
+bgmStatus.textContent='READY';
+bgmHelp.textContent='음악이 준비됐어요. 자동 재생이 안 되면 ▶ 버튼을 눌러주세요.';
+},{once:true});
+
+bgmAudio.play().then(()=>{
+bgmStatus.textContent='PLAYING';
+updateBgmUI();
+}).catch(()=>{
+bgmStatus.textContent='READY';
+bgmHelp.textContent='자동 재생이 제한되었어요. ▶ 버튼을 눌러 음악을 재생해 주세요.';
+updateBgmUI();
+});
+
+updateBgmUI();
 })();
 
 bgmPlay.addEventListener('click',async()=>{
-  if(!bgmReady){
-    bgmStatus.textContent='음원 주소를 먼저 확인해 주세요';
-    return;
-  }
-  if(bgmAudio.paused){
-    try{
-      await bgmAudio.play();
-      bgmStatus.textContent='PLAYING';
-    }catch(e){
-      bgmStatus.textContent='재생할 수 없어요';
-    }
-  }else{
-    bgmAudio.pause();
-    bgmStatus.textContent='PAUSED';
-  }
-  updateBgmUI();
+if(!bgmReady){
+bgmStatus.textContent='음원 주소를 먼저 확인해 주세요';
+return;
+}
+if(bgmAudio.paused){
+try{
+await bgmAudio.play();
+bgmStatus.textContent='PLAYING';
+}catch(e){
+bgmStatus.textContent='재생할 수 없어요';
+}
+}else{
+bgmAudio.pause();
+bgmStatus.textContent='PAUSED';
+}
+updateBgmUI();
 });
 
 bgmMute.addEventListener('click',()=>{
-  bgmAudio.muted=!bgmAudio.muted;
-  localStorage.setItem('blueArchiveBgmMuted',bgmAudio.muted?'1':'0');
-  updateBgmUI();
+bgmAudio.muted=!bgmAudio.muted;
+localStorage.setItem('blueArchiveBgmMuted',bgmAudio.muted?'1':'0');
+updateBgmUI();
 });
 
 bgmVolume.addEventListener('input',()=>{
-  bgmAudio.volume=Number(bgmVolume.value);
-  localStorage.setItem('blueArchiveBgmVolume',String(bgmAudio.volume));
-  if(bgmAudio.volume>0&&bgmAudio.muted){
-    bgmAudio.muted=false;
-    localStorage.setItem('blueArchiveBgmMuted','0');
-  }
-  updateBgmUI();
+bgmAudio.volume=Number(bgmVolume.value);
+localStorage.setItem('blueArchiveBgmVolume',String(bgmAudio.volume));
+if(bgmAudio.volume>0&&bgmAudio.muted){
+bgmAudio.muted=false;
+localStorage.setItem('blueArchiveBgmMuted','0');
+}
+updateBgmUI();
 });
 
 bgmAudio.addEventListener('error',()=>{
-  bgmStatus.textContent='음원 불러오기 실패';
-  bgmHelp.textContent='GitHub 저장소의 파일명이 01_Moonlit Past.mp3인지 확인해 주세요.';
+bgmStatus.textContent='음원 불러오기 실패';
+bgmHelp.textContent='GitHub 저장소의 파일명이 01_Moonlit Past.mp3인지 확인해 주세요.';
 });
 
+/* 기본 데이터 */
 const KEY='blueArchiveMessengerStateV3';
 const BACK='blueArchiveMessengerBackupsV3';
 const PROFILE_KEY='blueArchiveProfileV1';
 const SHARE_BASE_URL='https://ming-comission.github.io/churros-TRPG/';
+const PROJECT_KEY='blueArchiveProjectsV1';
+const RECORD_KEY='blueArchiveRecordsV1';
+const GALLERY_KEY='blueArchiveGalleryV1';
 
-let state={title:'SESSION 01',narrationName:'나레이션',narrationImage:'',people:[],messages:[]};
+let state={
+title:'SESSION 01',
+narrationName:'나레이션',
+narrationImage:'',
+people:[],
+messages:[]
+};
+
 let shared=false;
+let sharedPayload=null;
+
 const $=id=>document.getElementById(id);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c]));
 
 function save(){
 if(!shared){
-try{localStorage.setItem(KEY,JSON.stringify(state));}
-catch(e){alert('저장 공간이 부족해요. 사진 용량을 줄여주세요.');}
+try{
+localStorage.setItem(KEY,JSON.stringify(state));
+}catch(e){
+alert('저장 공간이 부족해요. 사진 용량을 줄여주세요.');
+}
 }
 }
 
+function readList(key){
+try{
+const v=JSON.parse(localStorage.getItem(key)||'[]');
+return Array.isArray(v)?v:[];
+}catch(e){
+return [];
+}
+}
+
+function writeList(key,list){
+try{
+localStorage.setItem(key,JSON.stringify(list));
+return true;
+}catch(e){
+alert('브라우저 저장 공간이 부족해요. 이미지 크기를 줄이거나 일부 항목을 삭제해 주세요.');
+return false;
+}
+}
+
+/* 인물 및 대화 */
 function render(){
 renderPeople();
 renderChat();
@@ -345,7 +1086,8 @@ $('roomTitle').value=state.title||'SESSION 01';
 }
 
 function renderPeople(){
-const list=$('members'),sel=$('speaker');
+const list=$('members');
+const sel=$('speaker');
 list.innerHTML='';
 sel.innerHTML=`<option value="gm">${esc(state.narrationName||'나레이션')}</option>`;
 
@@ -354,6 +1096,7 @@ const empty=document.createElement('span');
 empty.className='muted';
 empty.textContent='아직 등록된 인물이 없어요.';
 list.appendChild(empty);
+
 const add=document.createElement('button');
 add.className='btn primary';
 add.textContent='＋ 첫 인물 추가하기';
@@ -367,6 +1110,7 @@ const chip=document.createElement('div');
 chip.className='member';
 chip.innerHTML=(p.image?`<img src="${esc(p.image)}" alt="">`:'<span class="mini">♙</span>')+`<span>${esc(p.name)}</span>`;
 list.appendChild(chip);
+
 const option=document.createElement('option');
 option.value=p.id;
 option.textContent=p.name;
@@ -398,9 +1142,11 @@ box.innerHTML=state.messages.map(m=>{
 if(m.kind==='gm'){
 return `<div class="gmline"><strong>${esc(state.narrationName||'나레이션')}</strong>${esc(m.text||'')}${renderRollResult(m)}<div class="stamp">${esc(m.time||'')}${m.channel?' · '+esc(m.channel):''}</div></div>`;
 }
+
 const p=state.people.find(x=>x.id===m.personId);
 const name=m.name||(p?p.name:'알 수 없는 인물');
 const img=m.image||(p?p.image:'');
+
 return `<div class="line">${img?`<img class="avatar" src="${esc(img)}" alt="">`:'<div class="avatar mini">♙</div>'}<div class="bubblewrap"><div class="speaker">${esc(name)}</div><div class="bubble">${esc(m.text||'')}${renderRollResult(m)}</div><div class="stamp">${esc(m.time||'')}${m.channel?' · '+esc(m.channel):''}</div></div></div>`;
 }).join('');
 
@@ -411,8 +1157,10 @@ function sendMessage(){
 if(shared)return;
 const text=$('message').value.trim();
 if(!text)return;
+
 const id=$('speaker').value;
 const time=new Date().toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+
 if(id==='gm'){
 state.messages.push({id:uid(),kind:'gm',text,time});
 }else{
@@ -423,6 +1171,7 @@ return;
 }
 state.messages.push({id:uid(),kind:'person',personId:p.id,name:p.name,image:p.image||'',text,time});
 }
+
 $('message').value='';
 save();
 renderChat();
@@ -441,6 +1190,7 @@ $('roomTitle').value=state.title;
 save();
 }
 
+/* 모달 */
 function modal(html){
 $('modal').innerHTML=html;
 $('modalbg').classList.add('show');
@@ -450,8 +1200,10 @@ function closeModal(){
 $('modalbg').classList.remove('show');
 }
 
+/* 인물 관리 */
 function openPeople(){
 if(shared)return;
+
 modal(`<div class="modalhead"><h3>인물 관리</h3><button class="close" onclick="closeModal()">×</button></div>
 <div id="peopleRows">${state.people.map(p=>`<div class="personrow">${p.image?`<img src="${esc(p.image)}" alt="">`:'<div class="avatar mini">♙</div>'}<div class="grow"><b>${esc(p.name)}</b><div class="muted">등록된 인물</div></div><button class="btn" onclick="editPerson('${p.id}')">이름/사진 변경</button><button class="btn danger" onclick="deletePerson('${p.id}')">삭제</button></div>`).join('')||'<p class="muted">아직 등록된 인물이 없어요. 아래에서 첫 인물을 추가해 주세요.</p>'}</div>
 <hr style="border:0;border-top:1px solid var(--line);margin:15px 0"><h3>새 인물 추가</h3>
@@ -484,6 +1236,7 @@ function addPerson(){
 const name=$('newName').value.trim();
 const url=$('newUrl').value.trim();
 const file=$('newFile').files[0];
+
 if(!name){
 alert('인물 이름을 입력해 주세요.');
 return;
@@ -496,6 +1249,7 @@ if(url&&!/^https?:\/\//i.test(url)){
 alert('사진 주소는 http:// 또는 https://로 시작해야 해요.');
 return;
 }
+
 fileData(file,img=>{
 state.people.push({id:uid(),name,image:img||url});
 save();
@@ -507,6 +1261,7 @@ openPeople();
 function editPerson(id){
 const p=state.people.find(x=>x.id===id);
 if(!p)return;
+
 modal(`<div class="modalhead"><h3>인물 정보 변경</h3><button class="close" onclick="openPeople()">×</button></div>
 <div class="field"><label>인물 이름 변경</label><input id="editName" value="${esc(p.name)}"></div>
 <div class="field"><label>프로필 사진 주소</label><input id="editUrl" value="${/^https?:\/\//i.test(p.image||'')?esc(p.image):''}" placeholder="https://example.com/image.jpg"></div>
@@ -517,9 +1272,11 @@ modal(`<div class="modalhead"><h3>인물 정보 변경</h3><button class="close"
 function savePerson(id){
 const p=state.people.find(x=>x.id===id);
 if(!p)return;
+
 const name=$('editName').value.trim();
 const url=$('editUrl').value.trim();
 const file=$('editFile').files[0];
+
 if(!name){
 alert('이름을 입력해 주세요.');
 return;
@@ -532,16 +1289,19 @@ if(url&&!/^https?:\/\//i.test(url)){
 alert('올바른 이미지 주소를 입력해 주세요.');
 return;
 }
+
 fileData(file,img=>{
 p.name=name;
 if(img)p.image=img;
 else if(url)p.image=url;
+
 state.messages.forEach(m=>{
 if(m.personId===id){
 m.name=name;
 m.image=p.image||'';
 }
 });
+
 save();
 render();
 openPeople();
@@ -558,28 +1318,40 @@ render();
 openPeople();
 }
 
+/* 백업 및 공유 - TRPG 로그 */
 function getBackups(){
 try{return JSON.parse(localStorage.getItem(BACK)||'[]');}
 catch(e){return [];}
 }
 
 function putBackups(a){
-try{localStorage.setItem(BACK,JSON.stringify(a));}
-catch(e){alert('백업 저장 공간이 부족해요. 이미지가 포함된 대화라면 JSON 백업도 함께 보관해 주세요.');}
+try{
+localStorage.setItem(BACK,JSON.stringify(a));
+}catch(e){
+alert('백업 저장 공간이 부족해요. 이미지가 포함된 대화라면 JSON 백업도 함께 보관해 주세요.');
+}
 }
 
 function saveSnapshot(){
 if(shared)return;
 const name=prompt('백업 이름을 입력해 주세요.',state.title+' · '+new Date().toLocaleString('ko-KR'));
 if(name===null)return;
+
 const backups=getBackups();
-backups.unshift({id:uid(),name:name.trim()||'이름 없는 백업',date:new Date().toLocaleString('ko-KR'),data:JSON.parse(JSON.stringify(state))});
+backups.unshift({
+id:uid(),
+name:name.trim()||'이름 없는 백업',
+date:new Date().toLocaleString('ko-KR'),
+data:JSON.parse(JSON.stringify(state))
+});
+
 putBackups(backups);
 alert('이 브라우저의 백업 보관함에 저장했어요.');
 }
 
 function openBackups(){
 const backups=getBackups();
+
 modal(`<div class="modalhead"><h3>브라우저 백업 보관함</h3><button class="close" onclick="closeModal()">×</button></div>
 ${backups.map(b=>`<div class="backrow"><div class="grow"><b>${esc(b.name)}</b><div class="muted">${esc(b.date)} · ${b.data.messages.length}개 메시지</div></div><button class="btn" onclick="restoreBackup('${b.id}')">복원</button><button class="btn" onclick="shareBackup('${b.id}')">공유</button><button class="btn danger" onclick="deleteBackup('${b.id}')">삭제</button></div>`).join('')||'<p class="muted">저장된 백업이 아직 없어요.</p>'}
 <p class="muted">브라우저 저장공간을 삭제하면 백업도 사라질 수 있어요. 중요한 대화는 JSON으로도 저장해 주세요.</p>`);
@@ -601,40 +1373,54 @@ putBackups(getBackups().filter(x=>x.id!==id));
 openBackups();
 }
 
-/* 공유 링크 생성 - UTF-8 문자를 안전하게 Base64로 변환 */
 function encodeShare(obj){
 const bytes=new TextEncoder().encode(JSON.stringify(obj));
 let binary='';
 const chunkSize=0x8000;
+
 for(let i=0;i<bytes.length;i+=chunkSize){
 binary+=String.fromCharCode(...bytes.subarray(i,i+chunkSize));
 }
+
 return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
 
-/* 공유 링크 표시 */
-function shareData(obj){
-try{
-const encoded=encodeShare(obj);
-const link=SHARE_BASE_URL+'#chat='+encoded;
+function decodeShare(encoded){
+const normalized=encoded.replace(/-/g,'+').replace(/_/g,'/');
+const binary=atob(normalized);
+const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+return JSON.parse(new TextDecoder().decode(bytes));
+}
 
-if(link.length>50000){
-alert('대화 내용이 너무 길어 공유 링크에 담기 어려워요. JSON 저장 기능으로 파일을 내보내 공유해 주세요.');
+/* 공용 공유 링크 생성 */
+function shareData(kind,data){
+try{
+const payload={version:1,kind,data};
+const encoded=encodeShare(payload);
+const link=SHARE_BASE_URL+'#share='+encoded;
+
+if(link.length>100000){
+alert('공유 내용이 너무 커서 링크에 담기 어려워요. 특히 업로드한 원본 그림의 용량이 클 수 있어요. 그림을 이미지 주소로 등록하거나 이미지 용량을 줄여서 다시 공유해 주세요.');
 return;
 }
 
-modal(`<div class="modalhead"><h3>대화 공유</h3><button class="close" onclick="closeModal()">×</button></div>
-<p class="share-description">아래 링크를 전달하면 상대방이 대화 전체를 읽기 전용으로 볼 수 있어요. 메시지, 인물 정보, 주사위 결과도 함께 포함됩니다.</p>
+const labels={
+chat:'TRPG 대화',
+record:'글',
+gallery:'그림'
+};
+
+modal(`<div class="modalhead"><h3>${labels[kind]||'자료'} 공유</h3><button class="close" onclick="closeModal()">×</button></div>
+<p class="share-description">이 링크를 받은 사람은 ${labels[kind]||'자료'}의 내용을 읽기 전용으로 볼 수 있어요. 원본 자료를 수정하거나 삭제할 수는 없습니다.</p>
 <textarea class="sharebox" id="shareLink" readonly>${esc(link)}</textarea>
 <button class="btn primary" style="margin-top:10px" onclick="copyShare()">링크 복사</button>
-<p class="share-status">공유 링크는 GitHub Pages 사이트 주소를 사용해요. 링크를 받은 사람은 대화를 수정하거나 삭제할 수 없어요.</p>`);
+<p class="share-status">링크를 가진 사람은 누구나 내용을 볼 수 있으니 개인정보나 공개하고 싶지 않은 내용이 포함되어 있지 않은지 확인해 주세요.</p>`);
 }catch(e){
 console.error('공유 링크 생성 오류:',e);
-alert('공유 링크를 만드는 중 문제가 발생했어요. JSON 파일로 저장해 공유해 주세요.');
+alert('공유 링크를 만드는 중 문제가 발생했어요.');
 }
 }
 
-/* 공유 링크 복사 - HTTPS 클립보드 API 우선 사용 */
 async function copyShare(){
 const t=$('shareLink');
 if(!t)return;
@@ -647,7 +1433,7 @@ alert('공유 링크를 복사했어요!');
 return;
 }
 }catch(e){
-console.warn('클립보드 API를 사용할 수 없어 대체 복사를 시도합니다.',e);
+console.warn('클립보드 API 사용 실패',e);
 }
 
 try{
@@ -655,6 +1441,7 @@ t.focus();
 t.select();
 t.setSelectionRange(0,t.value.length);
 const success=document.execCommand('copy');
+
 if(success){
 alert('공유 링크를 복사했어요!');
 }else{
@@ -666,13 +1453,13 @@ alert('링크를 선택한 다음 Ctrl + C를 눌러 복사해 주세요.');
 }
 
 function shareCurrent(){
-shareData(state);
+shareData('chat',state);
 }
 
 function shareBackup(id){
 const b=getBackups().find(x=>x.id===id);
 if(!b)return;
-shareData(b.data);
+shareData('chat',b.data);
 }
 
 function exportJSON(){
@@ -687,12 +1474,25 @@ setTimeout(()=>URL.revokeObjectURL(url),1000);
 
 function importJSON(file){
 if(!file)return;
+
 const reader=new FileReader();
+
 reader.onload=()=>{
 try{
 const data=JSON.parse(reader.result);
-if(!Array.isArray(data.people)||!Array.isArray(data.messages))throw new Error('잘못된 백업');
-state={title:data.title||'SESSION 01',narrationName:data.narrationName||'나레이션',narrationImage:data.narrationImage||'',people:data.people,messages:data.messages};
+
+if(!Array.isArray(data.people)||!Array.isArray(data.messages)){
+throw new Error('잘못된 백업');
+}
+
+state={
+title:data.title||'SESSION 01',
+narrationName:data.narrationName||'나레이션',
+narrationImage:data.narrationImage||'',
+people:data.people,
+messages:data.messages
+};
+
 save();
 render();
 alert('대화를 불러왔어요.');
@@ -700,38 +1500,110 @@ alert('대화를 불러왔어요.');
 alert('올바른 대화 백업 JSON 파일이 아니에요.');
 }
 };
+
 reader.readAsText(file);
 }
 
 function editNarrationName(){
 if(shared)return;
+
 const current=state.narrationName||'나레이션';
 const name=prompt('나레이션에 표시할 이름을 입력해 주세요.',current);
+
 if(name===null)return;
 if(!name.trim()){
 alert('이름을 입력해 주세요.');
 return;
 }
+
 state.narrationName=name.trim();
 save();
 renderPeople();
 renderChat();
 }
 
+/* 글 공유 */
+function shareRecord(id){
+if(shared)return;
+
+const record=readList(RECORD_KEY).find(x=>x.id===id);
+if(!record){
+alert('공유할 글을 찾을 수 없어요.');
+return;
+}
+
+shareData('record',record);
+}
+
+/* 그림 공유 */
+function shareGalleryItem(id){
+if(shared)return;
+
+const item=readList(GALLERY_KEY).find(x=>x.id===id);
+if(!item){
+alert('공유할 그림을 찾을 수 없어요.');
+return;
+}
+
+shareData('gallery',item);
+}
+
+/* 공유 링크 콘텐츠 화면 */
+function renderSharedView(){
+if(!sharedPayload)return;
+
+const box=$('sharedContent');
+const data=sharedPayload.data||{};
+const kind=sharedPayload.kind;
+
+if(kind==='record'){
+$('sharedCategoryTitle').textContent='공유된 글';
+
+box.innerHTML=`
+<article class="shared-panel">
+<h2>${esc(data.title||'제목 없는 글')}</h2>
+<div class="shared-date">${esc(data.date||'')}</div>
+<div class="shared-body">${esc(data.body||'')}</div>
+</article>`;
+
+return;
+}
+
+if(kind==='gallery'){
+$('sharedCategoryTitle').textContent='공유된 그림';
+
+box.innerHTML=`
+<article class="shared-panel">
+<h2>${esc(data.title||'제목 없는 그림')}</h2>
+<p class="shared-caption">BLUE ARCHIVE · GALLERY</p>
+<img class="shared-art" src="${esc(data.src||'')}" alt="${esc(data.title||'공유된 그림')}">
+</article>`;
+
+return;
+}
+
+box.innerHTML='<div class="empty-panel">공유된 자료를 표시할 수 없어요.</div>';
+}
+
+/* 인물 이미지 최적화 */
 function compactAvatar(src){
 return new Promise(resolve=>{
 if(!src||!/^data:image\//i.test(src)){
 resolve(src||'');
 return;
 }
+
 const img=new Image();
+
 img.onload=()=>{
 try{
 const max=256;
 const scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
 const canvas=document.createElement('canvas');
+
 canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
 canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+
 const ctx=canvas.getContext('2d');
 ctx.drawImage(img,0,0,canvas.width,canvas.height);
 resolve(canvas.toDataURL('image/jpeg',0.78));
@@ -739,6 +1611,7 @@ resolve(canvas.toDataURL('image/jpeg',0.78));
 resolve(src);
 }
 };
+
 img.onerror=()=>resolve(src);
 img.src=src;
 });
@@ -763,12 +1636,15 @@ const rollClass=['success','failure','critical'].find(c=>rollClasses.includes(c)
 return {text,rollResult,rollClass};
 }
 
+/* HTML 로그 가져오기 */
 function importHTMLLog(file){
 if(!file)return;
+
 if(!/\.html?$/i.test(file.name)&&file.type!=='text/html'){
 alert('HTML 로그 파일(.html 또는 .htm)만 가져올 수 있어요.');
 return;
 }
+
 if(file.size>30*1024*1024){
 alert('파일 용량이 너무 커요. 30MB 이하의 HTML 파일을 선택해 주세요.');
 return;
@@ -818,7 +1694,9 @@ let avatar='';
 
 if(avatarNode){
 const avatarClass=Array.from(avatarNode.classList).find(c=>c.startsWith('avatar-image-'));
+
 if(avatarClass)avatar=avatarSources[avatarClass]||'';
+
 if(!avatar&&avatarNode.style?.backgroundImage){
 const match=avatarNode.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/);
 if(match)avatar=match[1];
@@ -827,6 +1705,7 @@ if(match)avatar=match[1];
 
 if(!isGM){
 if(!names.some(n=>n.toLowerCase()===speaker.toLowerCase()))names.push(speaker);
+
 if(avatar&&!avatarByName.has(speaker.toLowerCase())){
 avatarByName.set(speaker.toLowerCase(),avatar);
 }
@@ -887,7 +1766,9 @@ if(!person){
 person={id:uid(),name,image:''};
 state.people.push(person);
 }
+
 const importedImage=compacted.get(name.toLowerCase())||'';
+
 if(!person.image&&importedImage)person.image=importedImage;
 });
 
@@ -899,6 +1780,7 @@ const person=personByName.get(m.name.toLowerCase());
 m.personId=person?.id||'';
 m.image=person?.image||'';
 }
+
 state.messages.push(m);
 });
 
@@ -920,29 +1802,7 @@ reader.onerror=()=>alert('HTML 파일을 읽지 못했어요.');
 reader.readAsText(file,'UTF-8');
 }
 
-const PROJECT_KEY='blueArchiveProjectsV1';
-const RECORD_KEY='blueArchiveRecordsV1';
-const GALLERY_KEY='blueArchiveGalleryV1';
-
-function readList(key){
-try{
-const v=JSON.parse(localStorage.getItem(key)||'[]');
-return Array.isArray(v)?v:[];
-}catch(e){
-return [];
-}
-}
-
-function writeList(key,list){
-try{
-localStorage.setItem(key,JSON.stringify(list));
-return true;
-}catch(e){
-alert('브라우저 저장 공간이 부족해요. 이미지 크기를 줄이거나 일부 항목을 삭제해 주세요.');
-return false;
-}
-}
-
+/* 프로젝트 */
 function renderDashboard(){
 $('homeProjectCount').textContent=readList(PROJECT_KEY).length;
 $('homeRecordCount').textContent=readList(RECORD_KEY).length;
@@ -951,6 +1811,7 @@ $('homeGalleryCount').textContent=readList(GALLERY_KEY).length;
 
 function renderProjects(){
 const list=readList(PROJECT_KEY);
+
 $('projectList').innerHTML=list.map(x=>`
 <article class="item-card">
 <h3>${esc(x.title)}</h3>
@@ -961,6 +1822,7 @@ $('projectList').innerHTML=list.map(x=>`
 <button class="btn danger" onclick="deleteProject('${x.id}')">삭제</button>
 </div>
 </article>`).join('')||'<div class="empty-panel">아직 프로젝트가 없어요.<br>＋ 프로젝트 추가를 눌러 첫 작업을 등록해 보세요.</div>';
+
 renderDashboard();
 }
 
@@ -968,9 +1830,17 @@ function addProject(){
 const title=prompt('프로젝트 이름을 입력해 주세요.');
 if(title===null)return;
 if(!title.trim())return alert('프로젝트 이름을 입력해 주세요.');
+
 const desc=prompt('프로젝트 설명을 입력해 주세요.','')||'';
 const a=readList(PROJECT_KEY);
-a.unshift({id:uid(),title:title.trim(),desc,date:new Date().toLocaleDateString('ko-KR')});
+
+a.unshift({
+id:uid(),
+title:title.trim(),
+desc,
+date:new Date().toLocaleDateString('ko-KR')
+});
+
 if(writeList(PROJECT_KEY,a))renderProjects();
 }
 
@@ -978,11 +1848,14 @@ function editProject(id){
 const a=readList(PROJECT_KEY);
 const x=a.find(v=>v.id===id);
 if(!x)return;
+
 const title=prompt('프로젝트 이름',x.title);
 if(title===null)return;
 if(!title.trim())return alert('이름을 입력해 주세요.');
+
 const desc=prompt('프로젝트 설명',x.desc||'');
 if(desc===null)return;
+
 x.title=title.trim();
 x.desc=desc;
 writeList(PROJECT_KEY,a);
@@ -995,8 +1868,10 @@ writeList(PROJECT_KEY,readList(PROJECT_KEY).filter(x=>x.id!==id));
 renderProjects();
 }
 
+/* 글 */
 function renderRecords(){
 const list=readList(RECORD_KEY);
+
 $('recordList').innerHTML=list.map(x=>`
 <article class="item-card">
 <h3>${esc(x.title)}</h3>
@@ -1004,20 +1879,31 @@ $('recordList').innerHTML=list.map(x=>`
 <p>${esc(x.body||'')}</p>
 <div class="item-actions">
 <button class="btn" onclick="editRecord('${x.id}')">수정</button>
+<button class="btn" onclick="shareRecord('${x.id}')">공유</button>
 <button class="btn danger" onclick="deleteRecord('${x.id}')">삭제</button>
 </div>
-</article>`).join('')||'<div class="empty-panel">아직 기록이 없어요.<br>＋ 기록 작성을 눌러 오늘의 이야기를 남겨 보세요.</div>';
+</article>`).join('')||'<div class="empty-panel">아직 글이 없어요.<br>＋ 글 작성을 눌러 이야기를 남겨 보세요.</div>';
+
 renderDashboard();
 }
 
 function addRecord(){
-const title=prompt('기록 제목을 입력해 주세요.');
+const title=prompt('글 제목을 입력해 주세요.');
 if(title===null)return;
 if(!title.trim())return alert('제목을 입력해 주세요.');
-const body=prompt('기록할 내용을 입력해 주세요.','');
+
+const body=prompt('글 내용을 입력해 주세요.','');
 if(body===null)return;
+
 const a=readList(RECORD_KEY);
-a.unshift({id:uid(),title:title.trim(),body,date:new Date().toLocaleString('ko-KR')});
+
+a.unshift({
+id:uid(),
+title:title.trim(),
+body,
+date:new Date().toLocaleString('ko-KR')
+});
+
 if(writeList(RECORD_KEY,a))renderRecords();
 }
 
@@ -1025,11 +1911,14 @@ function editRecord(id){
 const a=readList(RECORD_KEY);
 const x=a.find(v=>v.id===id);
 if(!x)return;
-const title=prompt('기록 제목',x.title);
+
+const title=prompt('글 제목',x.title);
 if(title===null)return;
 if(!title.trim())return alert('제목을 입력해 주세요.');
-const body=prompt('기록 내용',x.body||'');
+
+const body=prompt('글 내용',x.body||'');
 if(body===null)return;
+
 x.title=title.trim();
 x.body=body;
 writeList(RECORD_KEY,a);
@@ -1037,126 +1926,200 @@ renderRecords();
 }
 
 function deleteRecord(id){
-if(!confirm('이 기록을 삭제할까요?'))return;
+if(!confirm('이 글을 삭제할까요?'))return;
 writeList(RECORD_KEY,readList(RECORD_KEY).filter(x=>x.id!==id));
 renderRecords();
 }
 
+/* 그림 */
 function renderGallery(){
 const list=readList(GALLERY_KEY);
+
 $('galleryList').innerHTML=list.map(x=>`
 <article class="item-card">
 <img class="gallery-img" src="${esc(x.src)}" alt="${esc(x.title)}">
 <h3 style="margin-top:10px">${esc(x.title)}</h3>
 <div class="item-actions">
+<button class="btn" onclick="shareGalleryItem('${x.id}')">공유</button>
 <button class="btn danger" onclick="deleteGalleryItem('${x.id}')">삭제</button>
 </div>
-</article>`).join('')||'<div class="empty-panel">앨범이 비어 있어요.<br>＋ 이미지 추가를 눌러 사진을 보관해 보세요.</div>';
+</article>`).join('')||'<div class="empty-panel">아직 그림이 없어요.<br>＋ 그림 추가를 눌러 앨범을 채워 보세요.</div>';
+
 renderDashboard();
 }
 
 function addGalleryItem(){
-const title=prompt('이미지 제목을 입력해 주세요.','MY IMAGE');
+const title=prompt('그림 제목을 입력해 주세요.','MY ART');
 if(title===null)return;
+
 const url=prompt('이미지 주소(URL)를 입력하거나 취소를 눌러 파일을 선택해 주세요.','');
+
 if(url===null){
 const picker=document.createElement('input');
 picker.type='file';
 picker.accept='image/*';
+
 picker.onchange=()=>{
 const file=picker.files[0];
 if(!file)return;
-if(file.size>1.5*1024*1024)return alert('이미지는 1.5MB 이하로 등록해 주세요.');
+
+if(file.size>1.5*1024*1024){
+alert('이미지는 1.5MB 이하로 등록해 주세요.');
+return;
+}
+
 const r=new FileReader();
 r.onload=()=>saveGallery(title,r.result);
 r.readAsDataURL(file);
 };
+
 picker.click();
 return;
 }
-if(!/^https?:\/\//i.test(url))return alert('이미지 주소는 http:// 또는 https://로 시작해야 해요.');
+
+if(!/^https?:\/\//i.test(url)){
+return alert('이미지 주소는 http:// 또는 https://로 시작해야 해요.');
+}
+
 saveGallery(title,url);
 }
 
 function saveGallery(title,src){
 const a=readList(GALLERY_KEY);
-a.unshift({id:uid(),title:(title||'MY IMAGE').trim()||'MY IMAGE',src});
+
+a.unshift({
+id:uid(),
+title:(title||'MY ART').trim()||'MY ART',
+src
+});
+
 if(writeList(GALLERY_KEY,a))renderGallery();
 }
 
 function deleteGalleryItem(id){
-if(!confirm('이 이미지를 앨범에서 삭제할까요?'))return;
-writeList(GALLERY_KEY,readList(GALLERY_KEY).filter(x=>x.id!==id));
+if(!confirm('이 그림을 앨범에서 삭제할까요?'))return;
+
+writeList(
+GALLERY_KEY,
+readList(GALLERY_KEY).filter(x=>x.id!==id)
+);
+
 renderGallery();
 }
 
+/* 대화 초기화 */
 function clearChat(){
 if(shared)return;
 if(!confirm('현재 대화 메시지를 모두 삭제할까요? 인물 정보는 유지돼요.'))return;
+
 state.messages=[];
 save();
 renderChat();
 }
 
+/* 테마 */
 function toggleTheme(){
 document.body.classList.toggle('dark');
-$('themeBtn').textContent=document.body.classList.contains('dark')?'라이트 모드':'다크 모드';
-localStorage.setItem('blueArchiveMessengerDark',document.body.classList.contains('dark')?'1':'0');
+
+$('themeBtn').textContent=document.body.classList.contains('dark')
+?'라이트 모드'
+:'다크 모드';
+
+localStorage.setItem(
+'blueArchiveMessengerDark',
+document.body.classList.contains('dark')?'1':'0'
+);
 }
 
+/* 페이지 이동 */
 function showPage(name){
-document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
-document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
-const labels={home:'HOME',projects:'PROJECTS',records:'RECORDS',gallery:'GALLERY'};
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.toggle('active',p.id==='page-'+name);
+});
+
+document.querySelectorAll('.nav-btn[data-page]').forEach(b=>{
+b.classList.toggle('active',b.dataset.page===name);
+});
+
+const labels={
+home:'HOME',
+projects:'PROJECTS',
+records:'글',
+gallery:'그림',
+shared:'공유된 자료'
+};
+
 $('crumb').textContent='ARCHIVE / '+(labels[name]||'HOME');
+
 if(name==='projects')renderProjects();
 if(name==='records')renderRecords();
 if(name==='gallery')renderGallery();
 if(name==='home')renderDashboard();
+
 window.scrollTo({top:0,behavior:'smooth'});
 }
 
+function showCategory(name){
+if(name!=='trpg')return;
+
+document.querySelectorAll('.page').forEach(page=>{
+page.classList.toggle('active',page.id==='page-home');
+});
+
+document.querySelectorAll('.nav-btn[data-page]').forEach(button=>{
+button.classList.toggle('active',button.dataset.page==='trpg');
+});
+
+$('crumb').textContent='ARCHIVE / TRPG LOG';
+renderDashboard();
+
+const target=$('chatArchive');
+
+if(target){
+setTimeout(()=>{
+target.scrollIntoView({behavior:'smooth',block:'start'});
+},30);
+}
+}
+
+/* 프로필 */
 function editProfile(){
 const name=prompt('프로필 이름을 입력해 주세요.',$('profileName').textContent);
 if(name===null)return;
+
 const intro=prompt('한 줄 소개를 입력해 주세요.',$('profileIntro').textContent);
 if(intro===null)return;
+
 $('profileName').textContent=name.trim()||'MY ARCHIVE';
 $('profileIntro').textContent=intro.trim()||'a little archive of my days';
+
 localStorage.setItem(PROFILE_KEY,JSON.stringify({
 name:$('profileName').textContent,
 intro:$('profileIntro').textContent
 }));
 }
 
-/* 공유 링크로 접속한 경우 읽기 전용으로 표시합니다.
-   단, 대화 공유 버튼은 계속 남겨 다시 공유할 수 있습니다. */
+/* 공유 링크 불러오기 */
 function loadShared(){
-if(!location.hash.startsWith('#chat='))return;
+const hash=location.hash;
 
+if(hash.startsWith('#chat=')){
 try{
-const encoded=location.hash.slice(6).replace(/-/g,'+').replace(/_/g,'/');
-const binary=atob(encoded);
-const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
-const imported=JSON.parse(new TextDecoder().decode(bytes));
-
-if(!imported||!Array.isArray(imported.messages)||!Array.isArray(imported.people)){
-throw new Error('공유 데이터 형식이 올바르지 않습니다.');
-}
+const imported=decodeShare(hash.slice(6));
 
 state={
 title:imported.title||'공유된 대화',
 narrationName:imported.narrationName||'나레이션',
 narrationImage:imported.narrationImage||'',
-people:imported.people,
-messages:imported.messages
+people:Array.isArray(imported.people)?imported.people:[],
+messages:Array.isArray(imported.messages)?imported.messages:[]
 };
-shared=true;
 
+shared=true;
 $('roomTitle').readOnly=true;
 
-/* 전체 도구 모음을 숨기지 않고, 공유 버튼만 남깁니다. */
 const toolbar=document.querySelector('.tools');
+
 if(toolbar){
 Array.from(toolbar.children).forEach(el=>{
 const isShareButton=el.tagName==='BUTTON'&&el.textContent.trim()==='대화 공유';
@@ -1165,22 +2128,47 @@ el.style.display=isShareButton?'':'none';
 }
 
 document.querySelector('.composer').style.display='none';
-document.querySelector('.note').textContent='공유된 대화를 읽기 전용으로 보고 있어요. 대화 공유 버튼으로 이 내용을 다시 공유할 수도 있어요.';
-$('crumb').textContent='ARCHIVE / SHARED CHAT';
+document.querySelector('.note').textContent='공유된 대화를 읽기 전용으로 보고 있어요.';
 
-return true;
+return 'chat';
 }catch(e){
-console.error('공유 데이터 불러오기 오류:',e);
-alert('공유 링크를 읽을 수 없어요. 링크가 잘리지 않았는지 확인해 주세요.');
-history.replaceState(null,'',location.pathname+location.search);
-return false;
+console.error('기존 대화 공유 링크 오류:',e);
+return '';
 }
 }
 
-$('today').textContent=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'});
+if(hash.startsWith('#share=')){
+try{
+const payload=decodeShare(hash.slice(7));
+
+if(!payload||!payload.kind||!payload.data){
+throw new Error('공유 데이터가 없습니다.');
+}
+
+shared=true;
+sharedPayload=payload;
+
+return payload.kind;
+}catch(e){
+console.error('공유 자료를 불러오지 못했습니다.',e);
+alert('공유된 자료를 불러오지 못했어요. 링크가 잘리지 않았는지 확인해 주세요.');
+return '';
+}
+}
+
+return '';
+}
+
+/* 초기화 */
+$('today').textContent=new Date().toLocaleDateString('ko-KR',{
+year:'numeric',
+month:'long',
+day:'numeric'
+});
 
 try{
 const savedProfile=JSON.parse(localStorage.getItem(PROFILE_KEY)||'null');
+
 if(savedProfile){
 $('profileName').textContent=savedProfile.name||'MY ARCHIVE';
 $('profileIntro').textContent=savedProfile.intro||'a little archive of my days';
@@ -1194,11 +2182,19 @@ document.body.classList.add('dark');
 $('themeBtn').textContent='라이트 모드';
 }
 
-const sharedLoaded=loadShared();
+const sharedMode=loadShared();
 
-if(!sharedLoaded){
+if(sharedMode==='chat'){
+render();
+renderDashboard();
+showCategory('trpg');
+}else if(sharedMode==='record'||sharedMode==='gallery'){
+renderSharedView();
+showPage('shared');
+}else{
 try{
 const data=JSON.parse(localStorage.getItem(KEY)||'null');
+
 if(data){
 state={
 title:data.title||'SESSION 01',
@@ -1209,14 +2205,19 @@ messages:Array.isArray(data.messages)?data.messages:[]
 };
 }
 }catch(e){
-state={title:'SESSION 01',narrationName:'나레이션',narrationImage:'',people:[],messages:[]};
-}
+state={
+title:'SESSION 01',
+narrationName:'나레이션',
+narrationImage:'',
+people:[],
+messages:[]
+};
 }
 
-$('roomTitle').value=state.title||'SESSION 01';
 render();
 renderDashboard();
-showPage('home');
+showCategory('trpg');
+}
 </script>
 </body>
 </html>
