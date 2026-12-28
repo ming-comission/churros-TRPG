@@ -57,6 +57,7 @@ button{cursor:pointer}
 .stamp{font-size:9px;color:var(--muted);margin:4px 3px}
 .gmline{text-align:center;margin:20px auto;max-width:90%;font-size:12px;line-height:1.8;color:var(--muted);white-space:pre-wrap}
 .gmline strong{display:block;font-size:10px;letter-spacing:2px;margin-bottom:3px;color:var(--dark)}
+.gm-avatar{width:34px;height:34px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 6px;border:2px solid var(--line)}
 .composer{padding:13px;border-top:1px solid var(--line);background:var(--paper)}
 .compose{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:8px;align-items:end}
 .input,.message{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--pale);color:var(--ink);padding:11px;font-size:12px}
@@ -138,7 +139,7 @@ button{cursor:pointer}
 <div class="hint">나레이션을 선택하면 말풍선 없이 가운데 정렬로 표시돼요.</div>
 </div>
 </section>
-<div class="note">대화와 인물 정보는 이 브라우저에 자동 저장돼요. <b>브라우저에 백업</b>은 이 기기의 보관함에 저장하고, <b>대화 공유</b>는 읽기 전용 링크를 만들어요. 다른 기기에서도 이어서 사용하려면 JSON 파일로 내보내세요.</div>
+<div class="note">대화와 인물 정보는 이 브라우저에 자동 저장돼요. 브라우저에 백업은 이 기기의 보관함에 저장하고, 대화 공유는 읽기 전용 링크를 만들어요. 다른 기기에서도 이어서 사용하려면 JSON 파일로 내보내세요.</div>
 </main>
 </div>
 
@@ -147,7 +148,7 @@ button{cursor:pointer}
 <script>
 const KEY='blueArchiveMessengerStateV3';
 const BACK='blueArchiveMessengerBackupsV3';
-let state={title:'SESSION 01',people:[],messages:[]};
+let state={title:'SESSION 01',narrationName:'나레이션',narrationImage:'',people:[],messages:[]};
 let shared=false;
 const $=id=>document.getElementById(id);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -163,7 +164,7 @@ function render(){renderPeople();renderChat();$('roomTitle').value=state.title||
 function renderPeople(){
 const list=$('members'),sel=$('speaker');
 list.innerHTML='';
-sel.innerHTML='<option value="gm">나레이션</option>';
+sel.innerHTML=`<option value="gm">${esc(state.narrationName||'나레이션')}</option>`;
 if(state.people.length===0){
 const empty=document.createElement('span');empty.className='muted';empty.textContent='아직 등록된 인물이 없어요.';list.appendChild(empty);
 const add=document.createElement('button');add.className='btn primary';add.textContent='＋ 첫 인물 추가하기';add.onclick=openPeople;list.appendChild(add);return;
@@ -185,7 +186,7 @@ box.innerHTML=`<div class="empty"><div class="empty-icon">✦</div><b>대화방�
 }
 box.innerHTML=state.messages.map(m=>{
 if(m.kind==='gm'){
-return `<div class="gmline"><strong>나레이션</strong>${esc(m.text)}<div class="stamp">${esc(m.time||'')}${m.channel?' · '+esc(m.channel):''}</div></div>`;
+return `<div class="gmline">${state.narrationImage?`<img class="gm-avatar" src="${esc(state.narrationImage)}" alt="">`:''}<strong>${esc(state.narrationName||'나레이션')}</strong>${esc(m.text)}<div class="stamp">${esc(m.time||'')}${m.channel?' · '+esc(m.channel):''}</div></div>`;
 }
 const p=state.people.find(x=>x.id===m.personId);
 const name=m.name||(p?p.name:'알 수 없는 인물');
@@ -308,33 +309,58 @@ reader.onload=()=>{
 try{
 const data=JSON.parse(reader.result);
 if(!Array.isArray(data.people)||!Array.isArray(data.messages))throw new Error('잘못된 백업');
-state={title:data.title||'SESSION 01',people:data.people,messages:data.messages};
+state={title:data.title||'SESSION 01',narrationName:data.narrationName||'나레이션',narrationImage:data.narrationImage||'',people:data.people,messages:data.messages};
 save();render();alert('대화를 불러왔어요.');
 }catch(e){alert('올바른 대화 백업 JSON 파일이 아니에요.');}
 };
 reader.readAsText(file);
 }
-
-/* HTML 로그 자동 변환 */
+function editNarrationName(){
+if(shared)return;
+const current=state.narrationName||'나레이션';
+const name=prompt('나레이션에 표시할 이름을 입력해 주세요.',current);
+if(name===null)return;
+if(!name.trim()){alert('이름을 입력해 주세요.');return;}
+state.narrationName=name.trim();
+save();renderPeople();renderChat();
+}
+function compactAvatar(src){
+return new Promise(resolve=>{
+if(!src||!/^data:image\//i.test(src)){resolve(src||'');return;}
+const img=new Image();
+img.onload=()=>{
+try{
+const max=256,scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+const canvas=document.createElement('canvas');
+canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);
+resolve(canvas.toDataURL('image/jpeg',0.78));
+}catch(e){resolve(src);}
+};
+img.onerror=()=>resolve(src);img.src=src;
+});
+}
 function importHTMLLog(file){
 if(!file)return;
 if(!/\.html?$/i.test(file.name)&&file.type!=='text/html'){
 alert('HTML 로그 파일(.html 또는 .htm)만 가져올 수 있어요.');return;
 }
-if(file.size>30*1024*1024){
-alert('파일 용량이 너무 커요. 30MB 이하의 HTML 파일을 선택해 주세요.');return;
-}
+if(file.size>30*1024*1024){alert('파일 용량이 너무 커요. 30MB 이하의 HTML 파일을 선택해 주세요.');return;}
 const reader=new FileReader();
-reader.onload=()=>{
+reader.onload=async()=>{
 try{
 const parser=new DOMParser();
 const doc=parser.parseFromString(String(reader.result),'text/html');
 const nodes=Array.from(doc.querySelectorAll('article.message'));
-if(!nodes.length){
-alert('이 HTML 파일에서 대화 메시지를 찾지 못했어요. 코코포리아 로그 형식의 HTML인지 확인해 주세요.');return;
-}
-const parsed=[];
-const names=[];
+if(!nodes.length){alert('이 HTML 파일에서 대화 메시지를 찾지 못했어요. 코코포리아 로그 형식의 HTML인지 확인해 주세요.');return;}
+const avatarSources={};
+const cssText=Array.from(doc.querySelectorAll('style')).map(style=>style.textContent||'').join('\n');
+const avatarRule=/\.avatar-image-(\d+)\s*\{[^}]*?background-image\s*:\s*url\(\s*["']?([^"')]+)["']?\s*\)[^}]*\}/g;
+let rule;
+while((rule=avatarRule.exec(cssText))!==null){avatarSources['avatar-image-'+rule[1]]=rule[2];}
+const parsed=[],names=[],avatarByName=new Map();
+let gmAvatar='';
 nodes.forEach(node=>{
 const speaker=(node.querySelector('.speaker')?.textContent||'').trim();
 const textNode=node.querySelector('.message-text');
@@ -345,58 +371,55 @@ const time=(timeNode?.textContent||'').trim();
 const datetime=timeNode?.getAttribute('datetime')||'';
 const channel=(node.querySelector('.channel-name')?.textContent||'').trim();
 const isGM=speaker.toLowerCase()==='gm';
-parsed.push({
-id:uid(),
-kind:isGM?'gm':'person',
-name:speaker,
-text:messageText,
-time:time||datetime,
-channel,
-dataChannel:node.getAttribute('data-channel')||''
-});
-if(!isGM&&!names.some(n=>n.toLowerCase()===speaker.toLowerCase()))names.push(speaker);
-});
-if(!parsed.length){
-alert('가져올 수 있는 메시지 내용이 없어요.');return;
+const avatarNode=node.querySelector('.avatar');
+let avatar='';
+if(avatarNode){
+const avatarClass=Array.from(avatarNode.classList).find(c=>c.startsWith('avatar-image-'));
+if(avatarClass)avatar=avatarSources[avatarClass]||'';
+if(!avatar&&avatarNode.style?.backgroundImage){
+const match=avatarNode.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/);
+if(match)avatar=match[1];
 }
+}
+if(isGM){if(avatar&&!gmAvatar)gmAvatar=avatar;}
+else{
+if(!names.some(n=>n.toLowerCase()===speaker.toLowerCase()))names.push(speaker);
+if(avatar&&!avatarByName.has(speaker.toLowerCase()))avatarByName.set(speaker.toLowerCase(),avatar);
+}
+parsed.push({id:uid(),kind:isGM?'gm':'person',name:speaker,text:messageText,time:time||datetime,channel,dataChannel:node.getAttribute('data-channel')||'',sourceAvatar:avatar});
+});
+if(!parsed.length){alert('가져올 수 있는 메시지 내용이 없어요.');return;}
 const title=(doc.querySelector('.log-title')?.textContent||'').trim();
-const mode=prompt(
-`HTML 로그에서 ${parsed.length}개의 메시지를 찾았어요.\n등장 인물 ${names.length}명: ${names.join(', ')||'없음'}\n\n1을 입력하면 현재 대화를 교체하고, 2를 입력하면 기존 대화 뒤에 추가해요.`,
-'1'
-);
+const mode=prompt(`HTML 로그에서 ${parsed.length}개의 메시지를 찾았어요.\n등장 인물 ${names.length}명: ${names.join(', ')||'없음'}\n프로필 사진 ${avatarByName.size+(gmAvatar?1:0)}개도 확인했어요.\n\n1을 입력하면 현재 대화를 교체하고, 2를 입력하면 기존 대화 뒤에 추가해요.`,'1');
 if(mode!=='1'&&mode!=='2')return;
-if(mode==='1'){
-state.people=[];
-state.messages=[];
-}
+if(mode==='1'){state.people=[];state.messages=[];state.narrationImage='';}
+const compacted=new Map();
+for(const [name,src] of avatarByName.entries())compacted.set(name,await compactAvatar(src));
+if(gmAvatar)state.narrationImage=await compactAvatar(gmAvatar);
+if(!state.narrationName)state.narrationName='나레이션';
 names.forEach(name=>{
 let person=state.people.find(p=>p.name.toLowerCase()===name.toLowerCase());
-if(!person){
-person={id:uid(),name,image:''};
-state.people.push(person);
-}
+if(!person){person={id:uid(),name,image:''};state.people.push(person);}
+const importedImage=compacted.get(name.toLowerCase())||'';
+if(!person.image&&importedImage)person.image=importedImage;
 });
 const personByName=new Map(state.people.map(p=>[p.name.toLowerCase(),p]));
 parsed.forEach(m=>{
 if(m.kind==='person'){
 const person=personByName.get(m.name.toLowerCase());
-m.personId=person?.id||'';
-m.image=person?.image||'';
+m.personId=person?.id||'';m.image=person?.image||'';
 }
+delete m.sourceAvatar;
 state.messages.push(m);
 });
 if(title)state.title=title;
 save();render();
-alert(`${parsed.length}개의 메시지를 메신저 대화로 변환했어요!\n인물 프로필 사진은 인물 관리에서 추가하거나 변경할 수 있어요.`);
-}catch(err){
-console.error(err);
-alert('HTML 로그를 읽는 중 문제가 생겼어요. 파일이 손상되었거나 지원하지 않는 형식일 수 있어요.');
-}
+alert(`${parsed.length}개의 메시지를 가져왔어요!\n인물 프로필 사진 ${avatarByName.size}개${gmAvatar?'와 나레이션 사진 1개':''}를 자동으로 연결했어요.`);
+}catch(err){console.error(err);alert('HTML 로그를 읽는 중 문제가 생겼어요. 파일이 손상되었거나 지원하지 않는 형식일 수 있어요.');}
 };
 reader.onerror=()=>alert('HTML 파일을 읽지 못했어요.');
 reader.readAsText(file,'UTF-8');
 }
-
 function clearChat(){
 if(shared)return;
 if(!confirm('현재 대화 메시지를 모두 삭제할까요? 인물 정보는 유지돼요.'))return;
@@ -437,9 +460,9 @@ $('roomTitle').value=state.title||'공유된 대화';
 try{
 const data=JSON.parse(localStorage.getItem(KEY)||'null');
 if(data){
-state={title:data.title||'SESSION 01',people:Array.isArray(data.people)?data.people:[],messages:Array.isArray(data.messages)?data.messages:[]};
+state={title:data.title||'SESSION 01',narrationName:data.narrationName||'나레이션',narrationImage:data.narrationImage||'',people:Array.isArray(data.people)?data.people:[],messages:Array.isArray(data.messages)?data.messages:[]};
 }
-}catch(e){state={title:'SESSION 01',people:[],messages:[]};}
+}catch(e){state={title:'SESSION 01',narrationName:'나레이션',narrationImage:'',people:[],messages:[]};}
 }
 $('roomTitle').value=state.title||'SESSION 01';
 render();
